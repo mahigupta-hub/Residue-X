@@ -1,4 +1,7 @@
 """
+Builds the ResidueX research folder (Mahi's part).
+Run:  python build_residuex_files.py
+
 verified = Y: figure seen in the official source text
 verified = N: news/secondary/company-reported/unconfirmed date
 """
@@ -46,6 +49,7 @@ TRIB_SANGRUR = "https://www.tribuneindia.com/news/heart-of-punjab/heart-of-punja
 CEEW21 = "https://www.ceew.in/sites/default/files/ceew-study-on-paddy-stubble-burning-in-punjab-and-how-to-solve-challenges-with-solutions.pdf"
 PAU_THESIS = "https://krishikosh.egranth.ac.in/server/api/core/bitstreams/a908cb31-c4f8-4beb-87c9-396a513d11ae/content"
 KVK_SANGRUR = "https://kvksangrur.com/district-profile/"
+ICAR_WINDOW = "https://epubs.icar.org.in/index.php/IJAgS/article/download/161856/64876/513252"
 
 register_header = [
     "id",
@@ -78,8 +82,8 @@ register = [
     ["S15", "Farm fire events, 15 Sep-30 Nov season", "5114", "2025", "Punjab", "count", "PPCB data via Tribune and India TV", TRIB_FIRES, "N", "Some reports quote earlier tallies (e.g. 5085); use final 5114"],
     ["S16", "Farm fire events so far (to 8 Nov 2026)", "4459", "2026", "Punjab", "count", "PRSC data via India TV", INDIATV, "N", "Provisional, season still running; do not compare to full seasons"],
     ["S17", "Paddy straw used ex-situ in 2025", "7.06 or 7.89 (sources differ)", "2025", "Punjab", "MT", "Tribune (citing CAQM) / Outlook", "https://www.outlookindia.com/national/punjab-haryana-stubble-burning-technology", "N", "Two sources disagree; do not use on a slide until resolved"],
-    ["S18", "Farmers renting machinery who relied on fellow farmers / formal CHCs", "56 / 34", "2024", "Punjab surveyed farmers", "percent of renters", "CEEW press release", CEEW_PR, "Y", "Percentages are separate shares"],
-    ["S19", "Burning farmers citing pest attacks as a key reason", "67", "2024", "Punjab surveyed farmers", "percent of burners", "CEEW press release", CEEW_PR, "Y", "Base is farmers who burn fully or partly"],
+    ["S18", "Farmers renting machinery who relied on fellow farmers / formal CHCs", "56 / 34", "Survey 2024-25 (published Jun 2026)", "Punjab, 102 surveyed farmers (non-representative)", "percent of renters", "CEEW press release", CEEW_PR, "Y", "Small non-representative sample; percentages are separate shares"],
+    ["S19", "Burning farmers citing pest attacks as a key reason", "67", "Survey 2024-25 (published Jun 2026)", "Punjab, 102 surveyed farmers (non-representative)", "percent of burners", "CEEW press release", CEEW_PR, "Y", "Small non-representative sample; base is farmers who burn fully or partly"],
     ["S20", "Farmers using in-situ CRM machines; nearly half burned loose straw first", "58", "2022 (Kharif)", "Punjab, 11 districts, 1478 farmers", "percent of surveyed farmers", "CEEW 2024", CEEW24, "Y", "Survey sample, not all Punjab farmers"],
     ["S21", "Ex-situ farmers who received payment (about 1200 per acre)", "3", "2022 (Kharif)", "Punjab surveyed farmers", "percent of ex-situ farmers", "CEEW 2024", CEEW24, "Y", "Payment size is approximate"],
     ["S22", "Paddy straw per acre", "2-3", "Unconfirmed", "Punjab/Haryana", "tonnes per acre", "CEEW (node 4914)", CEEW_4914, "Y", "Used only to convert tonnes to acres; varies by variety"],
@@ -96,6 +100,7 @@ register = [
     ["S33", "Sangrur had the most Happy and Super Seeders in Punjab", "highest in state", "2020 data", "Sangrur", "ranking", "CEEW 2021 study", CEEW21, "Y", "Dated; counts have grown since"],
     ["S34", "Sangrur share of Punjab's annual biomass availability", "9.6 (highest)", "TE 2017-18", "Sangrur", "percent", "PAU thesis (2020)", PAU_THESIS, "Y", "All crops, not paddy only"],
     ["S35", "Paddy area and production in Sangrur", "284000 ha; 2152000 MT", "Unconfirmed (district profile)", "Sangrur", "hectares; metric tonnes", "PAU-KVK Sangrur District Profile", KVK_SANGRUR, "N", "Listed as 284 thousand ha and 2152 thousand MT on PAU-KVK Sangrur; confirm crop year"],
+    ["S36", "Time window to operate CRM machines between rice harvest and wheat sowing", "about 10", "Unconfirmed", "Unconfirmed", "days", "ICAR journal article (IJAgS)", ICAR_WINDOW, "N", "Read in a search excerpt only; confirm geography, varieties and year before using on a slide"],
 ]
 
 write_csv("01_source_register.csv", register_header, register)
@@ -108,21 +113,24 @@ write_text(
 # District choice (prototype pilot)
 
 ## Comparison
-| District | Paddy area & production | Burnt area 2022 (lakh ha) | CRM machine presence | Road network & provider density | Source IDs |
+| District | Paddy area & production | Burnt area 2022 (lakh ha) | CRM machine presence | Provider density | Source IDs |
 |---|---|---|---|---|---|
-| Sangrur | 284,000 ha; 2,152,000 MT (S35) | 1.54 (largest in Punjab) | Most Happy/Super Seeders in Punjab (2020) | Connected via NH-52 and NH-7 corridors; Simulated providers | S31, S33, S34, S35 |
-| Patiala | Not benchmarked (pilot compared against Sangrur) | 1.09 | Penetration below ideal (CEEW 2021) | NH-7 corridor; Simulated | S31 |
-| Ludhiana | Not benchmarked (pilot compared against Sangrur) | 1.20 | Penetration below ideal (CEEW 2021) | NH-44 corridor; Simulated | S31 |
+| Sangrur | 284,000 ha; 2,152,000 MT (S35) | 1.54 (largest of the three) | Most Happy/Super Seeders in Punjab (2020 data) | Simulated | S31, S33, S34, S35 |
+| Patiala | Not filled | 1.09 | Not filled | Simulated | S31 |
+| Ludhiana | Not filled | 1.20 | Not filled | Simulated | S31 |
+
+Road network: not yet checked on OpenStreetMap.
 
 ## Recommendation: Sangrur
 
 ## Why
-- Largest burnt area of any district in 2022 (1.54 lakh ha), so the need is high (S31).
+- Largest burnt area of the three districts in 2022 (1.54 lakh ha), so the need is high (S31).
 - Most Happy/Super Seeders in the state in 2020, so machine rental is a realistic pathway (S33).
 - Highest share of Punjab's biomass availability (9.6%) in the PAU study, so buyers and processors make sense (S34).
 
 ## Uncertainty
 - Sangrur paddy area (284,000 ha) is taken from the PAU-KVK Sangrur profile and needs crop-year confirmation before external publication (S35).
+- Paddy figures and machine presence for Patiala and Ludhiana are not filled, so the choice rests on burnt area, seeders and biomass share for Sangrur.
 - Burnt-area data is from one season (2022). Sangrur fires fell to 1,724 in 2024 and Tarn Taran overtook it in 2025 (S32).
 - Provider density is simulated for the prototype, so it does not reflect live provider coverage.
 - Any of the three districts can be swapped without changing the app logic.
@@ -136,12 +144,13 @@ write_text(
     """
 Public data log for ResidueX (prototype)
 
-Status: Prototype uses simulated provider tables and verified/documented statistics logged in 01_source_register.csv. No raw bulk CSV/shapefile downloads stored locally in this folder.
+Status: the prototype uses simulated provider tables and statistics logged in 01_source_register.csv.
+No raw datasets are stored locally in this folder yet.
 
-Planned datasets for post-prototype validation (filename | source | date accessed | what it contains):
-- des_pau_paddy_district.csv | DES Punjab / PAU-KVK Sangrur (https://kvksangrur.com/district-profile/) | 27 Nov 2026 | District paddy area (284,000 ha) and production (2,152,000 MT)
-- osm_sangrur_nodes.geojson | OpenStreetMap | 27 Nov 2026 | Coordinates for Sunam, Dhuri, Sangrur, Bhawanigarh and district road network
-- nasa_power_sangrur_weather.csv | NASA POWER API | Planned | Daily temperature and rainfall for Sangrur during Oct-Nov harvest window
+Datasets (filename | source | date accessed | what it contains):
+- (no file saved) | PAU-KVK Sangrur district profile (https://kvksangrur.com/district-profile/) | read on the web page, confirm date | District paddy area (284,000 ha) and production (2,152,000 MT)
+- osm_sangrur_nodes.geojson | OpenStreetMap | not yet downloaded | Coordinates for Sunam, Dhuri, Sangrur, Bhawanigarh and the district road network. Provider coordinates in 04_simulated_providers.csv are approximate until checked here.
+- nasa_power_sangrur_weather.csv | NASA POWER API | not yet downloaded | Daily temperature and rainfall for Sangrur during the Oct-Nov harvest window
 """,
 )
 
@@ -171,7 +180,7 @@ providers = [
     ["P01", "CHC", "Simulated Kisan Machinery Hub A", "Sunam", 30.128, 75.800, "In-situ CRM package", 2000, "INR/acre", D, 2, "acres", 25, "Machine, fuelled tractor, driver", "Simulated", "Modelled on S01 (CEEW 2025, about 2000/acre)"],
     ["P02", "CHC", "Simulated Kisan Machinery Hub B", "Dhuri", 30.368, 75.868, "In-situ CRM package", 2500, "INR/acre", D, 5, "acres", 20, "Machine, fuelled tractor, driver", "Simulated", "Upper end of S03 and S07 (about 2500/acre)"],
     ["P03", "CHC", "Simulated Kisan Machinery Hub C", "Sangrur", 30.245, 75.842, "In-situ CRM package", 2250, "INR/acre", D, 3, "acres", 30, "Machine, fuelled tractor, driver", "Simulated", "Between S01 and S03"],
-    ["P04", "CHC", "Simulated Kisan Machinery Hub D", "Bhawanigarh", 30.268, 76.027, "Baling service", "", "INR/acre", D, 2, "acres", 15, "Operator", "Simulated", "No published per-acre baling rate found; blank on purpose so the app shows quote required"],
+    ["P04", "CHC", "Simulated Kisan Machinery Hub D", "Bhawanigarh", 30.268, 76.027, "Baling service", 1500, "INR/acre", D, 2, "acres", 45, "Operator", "Simulated", "Illustrative rate; no published per-acre baling benchmark found (see S26, S28 for context)"],
     ["P05", "Buyer", "Simulated Biomass Buyer A", "Sangrur", 30.245, 75.842, "Baled straw purchase", 1700, "INR/tonne", D, 10, "tonnes", 40, "Pickup not included", "Simulated", "Modelled on S25 (169 per quintal)"],
     ["P06", "Buyer", "Simulated Biomass Buyer B", "Sunam", 30.128, 75.800, "Baled straw purchase", 2000, "INR/tonne", D, 20, "tonnes", 35, "Pickup included", "Simulated", "Modelled on S23 (1800-2200 per tonne)"],
     ["P07", "Processor", "Simulated Pellet Works A", "Dhuri", 30.368, 75.868, "Baled straw purchase for pellets", 1900, "INR/tonne", D, 15, "tonnes", 30, "Baled, low-moisture straw only", "Simulated", "Modelled on S23 (1800-2200 per tonne)"],
@@ -197,7 +206,7 @@ Names are made up. Villages are real places used only as locations. Straw-to-acr
 - Deadline: 7 days before wheat sowing
 - Machinery: none, no baler
 - Preferences: low effort, no upfront cash, does not want to travel far
-- Good recommendation: shows that buyers and processors with higher minimum quantities (P05-P08) are unavailable with a reason, compares what is left (in-situ package from P01, P03; sell if a buyer fits), shows quote required where a price is blank (P04), and asks for approval before any enquiry.
+- Good recommendation: shows that every buyer and processor (P05-P08) is unavailable because their minimum lots are above 5 t, that only the in-situ package from P01 is within reach (P03's 3-acre minimum is above her roughly 2 acres), that pooling would need about 5 t more, and asks for approval before any enquiry.
 
 ## Persona B: Medium farmer
 - Name: Harjinder (fictional)
@@ -205,15 +214,15 @@ Names are made up. Villages are real places used only as locations. Straw-to-acr
 - Deadline: flexible, about 30 days
 - Machinery: access to a baler through a local CHC
 - Preferences: best net money, willing to wait
-- Good recommendation: low/base/high net outcome for in-situ, sell raw and process, built from the provider quotes, with a confidence label and every assumption visible.
+- Good recommendation: low/base/high net outcome for in-situ, sell raw and process, built from the provider quotes, with a confidence label and every assumption visible. Marks P08 as quote required (no price given) instead of guessing.
 
 ## Persona C: FPO coordinator
 - Name: Manjeet (fictional)
-- Crop: paddy | Quantity: 6 farms of 3-8 tonnes each, about 30 tonnes pooled | Villages: Sangrur, Sunam, Dhuri
+- Crop: paddy | Quantity: 6 farms of 3-8 tonnes each, about 30 tonnes pooled | Villages: Sangrur, Sunam, Dhuri, Bhawanigarh
 - Deadline: about 14 days
 - Machinery: none owned; would hire a CHC for the group
 - Preferences: fair cost-sharing, one pickup plan
-- Good recommendation: pooled lot clears the minimum quantity of buyers and processors that single farms miss, with per-farm transport cost and the providers that can take the pooled lot.
+- Good recommendation: pooled lot clears the minimum quantity of buyers and processors that single farms miss, with per-farm collection cost, the providers that can take the pooled lot, and P08 marked as quote required.
 """,
 )
 
@@ -222,7 +231,7 @@ Names are made up. Villages are real places used only as locations. Straw-to-acr
 write_text(
     "06_competitor_evidence.md",
     """
-# Competitor evidence sheet (accessed 27 Nov 2026)
+# Competitor evidence sheet (accessed 29 Nov 2026)
 Rule: verified features and company claims are kept apart. No 'first in India' claims.
 
 ## FARMS (Farm Machinery Solutions), Ministry of Agriculture
@@ -281,7 +290,7 @@ Phone advisory helpline; does not provide automated low/base/high net economics 
 ### Verified on public pages
 | Feature | Source | Note |
 |---|---|---|
-| Marketplace connecting crop residue sellers with biomass buyers using radius search | https://kissaansampatti.com/ | Accessed Nov 2026 |
+| Marketplace connecting crop residue sellers with biomass buyers using radius search | https://kissaansampatti.com/ | Accessed 29 Nov 2026 |
 | Free listing for farmers/traders; subscription model for buyers; Punjabi/Hindi/English and audio form | https://play.google.com/store/apps/details?id=com.manikaran301.kisanshakti | Google Play listing |
 
 ### Company-reported claims (not independently verified)
@@ -315,10 +324,10 @@ write_text(
 
 ## Problem slide
 - Punjab generated about 20 MT of paddy straw in 2023 (S09, PIB).
-- Farmers have a 15-20 day window to clear fields before wheat sowing (CEEW ex-situ study, S26).
+- Farmers have a short window between paddy harvest and wheat sowing; one ICAR analysis estimates about 10 days to run CRM machines (S36).
 - Burning has fallen: 36,663 farm fires in 2023, 10,909 in 2024, 5,114 in 2025 (S13-S15, PPCB). The 2026 season is still running (S16).
-- The gap is now money and access. Only 3% of ex-situ farmers in a CEEW 2022 survey were paid, at about 1,200 per acre (S21).
-- Among farmers renting machines, 56% relied on fellow farmers and 34% on formal CHCs (S18).
+- The gap is now money and access. Only 3% of ex-situ farmers in a CEEW survey covering Kharif 2022 were paid, at about 1,200 per acre (S21).
+- In a CEEW survey of 102 Punjab farmers, 56% of those renting machinery relied on fellow farmers and 34% on formal CHCs (S18). Small, non-representative sample.
 
 ## Gap slide
 - Existing public tools help farmers find machines (FARMS, PAU app), get guidance (Punjabi chatbot, Sanjha Mittar), or list residue for trade (Kissaan Sampatti). See the competitor sheet.

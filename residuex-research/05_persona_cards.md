@@ -7,7 +7,7 @@ Names are made up. Villages are real places used only as locations. Straw-to-acr
 - Deadline: 7 days before wheat sowing
 - Machinery: none, no baler
 - Preferences: low effort, no upfront cash, does not want to travel far
-- Good recommendation: shows that buyers and processors with higher minimum quantities (P05-P08) are unavailable with a reason, compares what is left (in-situ package from P01, P03; sell if a buyer fits), shows quote required where a price is blank (P04), and asks for approval before any enquiry.
+- Good recommendation: shows that every buyer and processor (P05-P08) is unavailable because their minimum lots are above 5 t, that only the in-situ package from P01 is within reach (P03's 3-acre minimum is above her roughly 2 acres), that pooling would need about 5 t more, and asks for approval before any enquiry.
 
 ## Persona B: Medium farmer
 - Name: Harjinder (fictional)
@@ -15,12 +15,12 @@ Names are made up. Villages are real places used only as locations. Straw-to-acr
 - Deadline: flexible, about 30 days
 - Machinery: access to a baler through a local CHC
 - Preferences: best net money, willing to wait
-- Good recommendation: low/base/high net outcome for in-situ, sell raw and process, built from the provider quotes, with a confidence label and every assumption visible.
+- Good recommendation: low/base/high net outcome for in-situ, sell raw and process, built from the provider quotes, with a confidence label and every assumption visible. Marks P08 as quote required (no price given) instead of guessing.
 
 ## Persona C: FPO coordinator
 - Name: Manjeet (fictional)
-- Crop: paddy | Quantity: 6 farms of 3-8 tonnes each, about 30 tonnes pooled | Villages: Sangrur, Sunam, Dhuri
+- Crop: paddy | Quantity: 6 farms of 3-8 tonnes each, about 30 tonnes pooled | Villages: Sangrur, Sunam, Dhuri, Bhawanigarh
 - Deadline: about 14 days
 - Machinery: none owned; would hire a CHC for the group
 - Preferences: fair cost-sharing, one pickup plan
-- Good recommendation: pooled lot clears the minimum quantity of buyers and processors that single farms miss, with per-farm transport cost and the providers that can take the pooled lot.
+- Good recommendation: pooled lot clears the minimum quantity of buyers and processors that single farms miss, with per-farm collection cost, the providers that can take the pooled lot, and P08 marked as quote required.

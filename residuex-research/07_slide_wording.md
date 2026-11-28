@@ -2,10 +2,10 @@
 
 ## Problem slide
 - Punjab generated about 20 MT of paddy straw in 2023 (S09, PIB).
-- Farmers have a 15-20 day window to clear fields before wheat sowing (CEEW ex-situ study, S26).
+- Farmers have a short window between paddy harvest and wheat sowing; one ICAR analysis estimates about 10 days to run CRM machines (S36).
 - Burning has fallen: 36,663 farm fires in 2023, 10,909 in 2024, 5,114 in 2025 (S13-S15, PPCB). The 2026 season is still running (S16).
-- The gap is now money and access. Only 3% of ex-situ farmers in a CEEW 2022 survey were paid, at about 1,200 per acre (S21).
-- Among farmers renting machines, 56% relied on fellow farmers and 34% on formal CHCs (S18).
+- The gap is now money and access. Only 3% of ex-situ farmers in a CEEW survey covering Kharif 2022 were paid, at about 1,200 per acre (S21).
+- In a CEEW survey of 102 Punjab farmers, 56% of those renting machinery relied on fellow farmers and 34% on formal CHCs (S18). Small, non-representative sample.
 
 ## Gap slide
 - Existing public tools help farmers find machines (FARMS, PAU app), get guidance (Punjabi chatbot, Sanjha Mittar), or list residue for trade (Kissaan Sampatti). See the competitor sheet.

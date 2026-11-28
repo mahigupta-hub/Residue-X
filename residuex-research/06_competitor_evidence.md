@@ -1,4 +1,4 @@
-# Competitor evidence sheet (accessed 27 Nov 2026)
+# Competitor evidence sheet (accessed 29 Nov 2026)
 Rule: verified features and company claims are kept apart. No 'first in India' claims.
 
 ## FARMS (Farm Machinery Solutions), Ministry of Agriculture
@@ -57,7 +57,7 @@ Phone advisory helpline; does not provide automated low/base/high net economics 
 ### Verified on public pages
 | Feature | Source | Note |
 |---|---|---|
-| Marketplace connecting crop residue sellers with biomass buyers using radius search | https://kissaansampatti.com/ | Accessed Nov 2026 |
+| Marketplace connecting crop residue sellers with biomass buyers using radius search | https://kissaansampatti.com/ | Accessed 29 Nov 2026 |
 | Free listing for farmers/traders; subscription model for buyers; Punjabi/Hindi/English and audio form | https://play.google.com/store/apps/details?id=com.manikaran301.kisanshakti | Google Play listing |
 
 ### Company-reported claims (not independently verified)
