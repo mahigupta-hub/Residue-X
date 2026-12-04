@@ -9,6 +9,7 @@ from .economics import CaseIn, QuoteRec, evaluate_all, load_params
 from .importer import import_default, import_providers_csv
 from .intake import extract_fields, missing_fields, readback
 from .models import Base, FarmerCase, Provider, Quote
+from fastapi.middleware.cors import CORSMiddleware
 
 DISCLAIMER = ("Prototype: public data plus clearly labelled simulated providers and quotes. "
               "Not a live marketplace. No guaranteed income.")
@@ -24,6 +25,12 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="ResidueX API (prototype)", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 def case_fields(c: FarmerCase) -> dict:
