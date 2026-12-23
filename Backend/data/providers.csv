@@ -1,0 +1,12 @@
+id,type,name,village,latitude,longitude,service,price,unit,quote_date,min_quantity,min_quantity_unit,radius_km,included_services,source_tag,basis_note
+P01,CHC,Simulated Kisan Machinery Hub A,Sunam,30.128,75.8,In-situ CRM package,2000,INR/acre,2026-12-01,2,acres,25,"Machine, fuelled tractor, driver",Simulated,"Modelled on S01 (CEEW 2025, about 2000/acre)"
+P02,CHC,Simulated Kisan Machinery Hub B,Dhuri,30.368,75.868,In-situ CRM package,2500,INR/acre,2026-12-01,5,acres,20,"Machine, fuelled tractor, driver",Simulated,Upper end of S03 and S07 (about 2500/acre)
+P03,CHC,Simulated Kisan Machinery Hub C,Sangrur,30.245,75.842,In-situ CRM package,2250,INR/acre,2026-12-01,3,acres,30,"Machine, fuelled tractor, driver",Simulated,Between S01 and S03
+P04,CHC,Simulated Kisan Machinery Hub D,Bhawanigarh,30.268,76.027,Baling service,1500,INR/acre,2026-12-01,2,acres,45,Operator,Simulated,"Illustrative rate; no published per-acre baling benchmark found (see S26, S28 for context)"
+P05,Buyer,Simulated Biomass Buyer A,Sangrur,30.245,75.842,Baled straw purchase,1700,INR/tonne,2026-12-01,10,tonnes,40,Pickup not included,Simulated,Modelled on S25 (169 per quintal)
+P06,Buyer,Simulated Biomass Buyer B,Sunam,30.128,75.8,Baled straw purchase,2000,INR/tonne,2026-12-01,20,tonnes,35,Pickup included,Simulated,Modelled on S23 (1800-2200 per tonne)
+P07,Processor,Simulated Pellet Works A,Dhuri,30.368,75.868,Baled straw purchase for pellets,1900,INR/tonne,2026-12-01,15,tonnes,30,"Baled, low-moisture straw only",Simulated,Modelled on S23 (1800-2200 per tonne)
+P08,Processor,Simulated Bio-Energy Unit B,Bhawanigarh,30.268,76.027,Baled straw purchase,,INR/tonne,2026-12-01,25,tonnes,45,Pickup included,Simulated,Blank on purpose; quote required
+P09,Transporter,Simulated Haulage Co A,Sangrur,30.245,75.842,Straw transport,12,INR/tonne-km,2026-12-01,5,tonnes,50,Loading excluded,Simulated,Illustrative; no published per-tonne-km rate found (S26 bundles storage)
+P10,Transporter,Simulated Haulage Co B,Sunam,30.128,75.8,Straw transport,15,INR/tonne-km,2026-12-01,3,tonnes,30,Loading included,Simulated,Illustrative; same note as P09
+P11,Transporter,Simulated Haulage Co C,Dhuri,30.368,75.868,Straw transport,,INR/tonne-km,2026-12-01,10,tonnes,60,Loading excluded,Simulated,Blank on purpose; quote required

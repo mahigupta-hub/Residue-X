@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Mukta', 'Noto Sans Gurmukhi', system-ui, sans-serif;
+
+  --color-field: #F28C28;
+  --color-field-dark: #A84F08;
+  --color-field-tint: #FFF1E6;
+
+  --color-straw: #F28C28;
+  --color-ground: #FFFFFF;
+  --color-ink: #171717;
+  --color-muted: #666666;
+  --color-line: #E5E5E5;
+
+  --color-cost: #B42318;
+  --color-sim: #555555;
+}
+
+html {
+  background: var(--color-ground);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-straw);
+  outline-offset: 2px;
+}
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@utility screen-in {
+  animation: screen-in 0.35s ease-out both;
+}
+@utility rise {
+  animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@utility draw-check {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: draw 0.5s 0.2s ease-out forwards;
+}
+@utility card {
+  border-radius: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 12px 32px -16px rgba(23, 38, 29, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

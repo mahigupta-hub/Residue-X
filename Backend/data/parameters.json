@@ -1,0 +1,24 @@
+{
+  "straw_t_per_acre": {
+    "low": 2.0, "base": 2.5, "high": 3.0,
+    "source_id": "S22", "source_tag": "Real",
+    "note": "CEEW: paddy straw 2-3 tonnes per acre. Used only to convert tonnes to acres."
+  },
+  "road_factor": {
+    "value": 1.3, "source_tag": "Simulated",
+    "note": "Team assumption: road distance = 1.3 x straight-line distance."
+  },
+  "pathways_source_tag": "Simulated",
+  "pathways": {
+    "in_situ":  {"time_days": 3,  "effort": "low"},
+    "sell":     {"time_days": 7,  "effort": "medium"},
+    "process":  {"time_days": 10, "effort": "medium"},
+    "pool":     {"time_days": 14, "effort": "high"}
+  },
+  "villages": {
+    "Sunam":       {"coords": [30.128, 75.800], "aliases": ["sunam", "सुनाम", "ਸੁਨਾਮ"]},
+    "Dhuri":       {"coords": [30.368, 75.868], "aliases": ["dhuri", "धुरी", "ਧੂਰੀ"]},
+    "Sangrur":     {"coords": [30.245, 75.842], "aliases": ["sangrur", "संगरूर", "ਸੰਗਰੂਰ"]},
+    "Bhawanigarh": {"coords": [30.268, 76.027], "aliases": ["bhawanigarh", "bhawani garh", "भवानीगढ़", "ਭਵਾਨੀਗੜ੍ਹ"]}
+  }
+}
