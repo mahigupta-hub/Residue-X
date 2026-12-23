@@ -52,3 +52,8 @@ class EnquiryDraftBody(BaseModel):
 class EnquiryApproveBody(BaseModel):
     provider_ids: list[str]
     approved: bool = False
+
+
+class FarmerCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    mobile: str = Field(pattern=r"^[6-9]\d{9}$")

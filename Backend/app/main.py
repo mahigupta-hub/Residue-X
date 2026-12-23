@@ -1,4 +1,7 @@
 from contextlib import asynccontextmanager
+import secrets
+from datetime import datetime, timedelta, timezone
+import re
 
 from fastapi import Depends, FastAPI, HTTPException
 from sqlalchemy.orm import Session
@@ -8,12 +11,15 @@ from .db import SessionLocal, engine, get_db
 from .economics import CaseIn, QuoteRec, evaluate_all, load_params
 from .importer import import_default, import_providers_csv
 from .intake import extract_fields, missing_fields, readback
-from .models import Base, FarmerCase, Provider, Quote
+from .models import Base, Farmer, FarmerCase, Provider, Quote
 from fastapi.middleware.cors import CORSMiddleware
 
 DISCLAIMER = ("Prototype: public data plus clearly labelled simulated providers and quotes. "
               "Not a live marketplace. No guaranteed income.")
-
+# Demo-only OTP storage (temporary, in memory)
+DEMO_OTPS = {}
+OTP_EXPIRY_MINUTES = 5
+MAX_OTP_ATTEMPTS = 3
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -59,6 +65,97 @@ def apply_fields(c: FarmerCase, data: dict):
         if k == "pool_farms":
             v = [dict(x) for x in v]
         setattr(c, k, v)
+
+@app.post("/auth/send-otp")
+def send_demo_otp(body: dict):
+    mobile = str(body.get("mobile", "")).strip()
+
+    if not re.fullmatch(r"[6-9]\d{9}", mobile):
+        raise HTTPException(422, "Enter a valid 10-digit Indian mobile number")
+
+    otp = f"{secrets.randbelow(1_000_000):06d}"
+
+    DEMO_OTPS[mobile] = {
+        "otp": otp,
+        "expires_at": datetime.now(timezone.utc) + timedelta(minutes=OTP_EXPIRY_MINUTES),
+        "attempts": 0,
+    }
+
+    print(f"\n[RESIDUE X DEMO OTP] +91 {mobile}: {otp}\n")
+
+    return {
+        "status": "demo_otp_generated",
+        "message": "Demo OTP generated. Check the backend terminal.",
+        "expires_in_seconds": OTP_EXPIRY_MINUTES * 60,
+    }
+@app.post("/auth/verify-otp")
+def verify_demo_otp(body: dict):
+    mobile = str(body.get("mobile", "")).strip()
+    entered_otp = str(body.get("otp", "")).strip()
+
+    record = DEMO_OTPS.get(mobile)
+
+    if record is None:
+        raise HTTPException(400, "Please request a new OTP")
+
+    if datetime.now(timezone.utc) > record["expires_at"]:
+        DEMO_OTPS.pop(mobile, None)
+        raise HTTPException(400, "OTP expired. Please request a new one")
+
+    if record["attempts"] >= MAX_OTP_ATTEMPTS:
+        DEMO_OTPS.pop(mobile, None)
+        raise HTTPException(429, "Too many incorrect attempts. Request a new OTP")
+
+    if not re.fullmatch(r"\d{6}", entered_otp) or entered_otp != record["otp"]:
+        record["attempts"] += 1
+        raise HTTPException(400, "Incorrect OTP")
+
+    DEMO_OTPS.pop(mobile, None)
+
+    return {
+        "status": "verified",
+        "message": "Mobile number verified successfully",
+    }
+
+
+@app.post("/farmers")
+def create_farmer(data: schemas.FarmerCreate, db: Session = Depends(get_db)):
+    existing_farmer = db.query(Farmer).filter(
+        Farmer.mobile == data.mobile
+    ).first()
+
+    if existing_farmer:
+        existing_farmer.name = data.name
+        db.commit()
+        db.refresh(existing_farmer)
+        return {
+            "status": "success",
+            "message": "Farmer profile updated",
+            "farmer": {
+                "name": existing_farmer.name,
+                "mobile": existing_farmer.mobile
+            }
+        }
+
+    farmer = Farmer(
+        name=data.name,
+        mobile=data.mobile,
+        created_at=datetime.now(timezone.utc).isoformat()
+    )
+
+    db.add(farmer)
+    db.commit()
+    db.refresh(farmer)
+
+    return {
+        "status": "success",
+        "message": "Farmer profile created",
+        "farmer": {
+            "name": farmer.name,
+            "mobile": farmer.mobile
+        }
+    }
+
 
 
 @app.get("/health")
