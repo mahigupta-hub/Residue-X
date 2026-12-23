@@ -60,6 +60,11 @@ const DICT = {
     newCase: 'Start a new case',
   },
   hi: {
+    welcome: "ResidueX में आपका स्वागत है!",
+    welcomeText: "अपनी फसल के अवशेषों का बेहतर प्रबंधन करें।",
+    manageStraw: "क्या आप धान की पराली का प्रबंधन करना चाहते हैं?",
+    manageText: "अपनी पराली की जानकारी दें और विकल्पों की तुलना करें।",
+    addCrop: "+ फसल का विवरण जोड़ें",
     simTag: 'सिम्युलेटेड', simData: 'सिम्युलेटेड डेटा', back: 'वापस जाएँ', wait: 'कृपया प्रतीक्षा करें...',
     stepDetails: 'विवरण', stepConfirm: 'पुष्टि', stepOptions: 'विकल्प', stepProviders: 'प्रदाता', stepSend: 'भेजें',
     stepOf: 'चरण {n}/{total}: {name}',

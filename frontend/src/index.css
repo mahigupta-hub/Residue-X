@@ -3,16 +3,19 @@
 
 @theme {
   --font-sans: 'Mukta', 'Noto Sans Gurmukhi', system-ui, sans-serif;
-  --color-field: #1d5a3a;
-  --color-field-dark: #0f3322;
-  --color-field-tint: #e3eee6;
-  --color-straw: #c0912f;
-  --color-ground: #f1f3ed;
-  --color-ink: #17261d;
-  --color-muted: #55645a;
-  --color-line: #d5dccf;
-  --color-cost: #a8341c;
-  --color-sim: #3b4a8c;
+
+  --color-field: #F28C28;
+  --color-field-dark: #A84F08;
+  --color-field-tint: #FFF1E6;
+
+  --color-straw: #F28C28;
+  --color-ground: #FFFFFF;
+  --color-ink: #171717;
+  --color-muted: #666666;
+  --color-line: #E5E5E5;
+
+  --color-cost: #B42318;
+  --color-sim: #555555;
 }
 
 html {
