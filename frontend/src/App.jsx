@@ -10,6 +10,7 @@ import Readback from "./screens/Readback";
 import Options from "./screens/Options";
 import Providers from "./screens/Providers";
 import Approval from "./screens/Approval";
+import Explore from "./screens/explore";
 
 const STEP = { intake: 0, readback: 1, options: 2, providers: 3, approval: 4 };
 const BACK = {
@@ -108,7 +109,26 @@ function Main() {
     );
   }
 
+  if (screen === "explore") {
+    return (
+      <div className="min-h-screen bg-[#FAFAF8] text-[#202020]">
+        <header className="flex items-center gap-4 border-b border-gray-200 bg-white px-5 py-4">
+          <button
+            onClick={() => setScreen("dashboard")}
+            className="rounded-lg px-3 py-2 font-semibold hover:bg-gray-100"
+          >
+            ← Back
+          </button>
 
+          <h1 className="text-xl font-extrabold">
+            🌾 ResidueX Explore
+          </h1>
+        </header>
+
+        <Explore />
+      </div>
+    );
+  }
   if (screen === "dashboard") {
     <div
       className={`relative min-h-screen w-full ${
@@ -227,10 +247,15 @@ function Main() {
                   <span className="ml-2 text-xs">(Coming next)</span>
                 </div>
 
-                <div className="rounded-xl px-4 py-3 text-gray-500">
+                <button
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setScreen("explore");
+                  }}
+                  className="rounded-xl px-4 py-3 text-left font-semibold text-gray-700 transition hover:bg-green-50 hover:text-green-800"
+                >
                   🧭 Explore
-                  <span className="ml-2 text-xs">(Coming next)</span>
-                </div>
+                </button>
 
                 <div className="rounded-xl px-4 py-3 text-gray-500">
                   🌱 My Crop Records
