@@ -21,8 +21,9 @@ export default function ExploreHeader({
   return (
     <section className="space-y-6">
       {/* Intro section */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-green-800 via-green-700 to-emerald-600 px-6 py-8 text-white sm:px-9 sm:py-10">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--rx-green-dark)] via-[var(--rx-green)] to-[var(--rx-green-dark)] px-6 py-8 text-white sm:px-9 sm:py-10">
         <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full border-[24px] border-white/10" />
+
         <div className="pointer-events-none absolute -bottom-20 right-24 h-40 w-40 rounded-full bg-white/10" />
 
         <div className="relative z-10 max-w-2xl">
@@ -35,7 +36,7 @@ export default function ExploreHeader({
             {tOr("exploreTitle", "Explore New Possibilities")}
           </h1>
 
-          <p className="mt-3 max-w-xl text-sm leading-7 text-green-50 sm:text-base">
+          <p className="mt-3 max-w-xl text-sm leading-7 text-white/85 sm:text-base">
             {tOr(
               "exploreIntro",
               "Your agricultural residues can become valuable resources. Discover products, applications and industries that make better use of farm by-products."
@@ -46,6 +47,7 @@ export default function ExploreHeader({
             <span className="rounded-full border border-white/30 px-3 py-2">
               ♻️ {tOr("exploreSustainable", "Sustainable alternatives")}
             </span>
+
             <span className="rounded-full border border-white/30 px-3 py-2">
               🌱 {tOr("exploreResource", "Resource utilisation")}
             </span>
@@ -56,11 +58,11 @@ export default function ExploreHeader({
       {/* Search and filters */}
       <div className="space-y-4">
         <div>
-          <h2 className="text-xl font-bold text-stone-900 dark:text-white">
+          <h2 className="text-xl font-bold text-[var(--rx-text)]">
             {tOr("exploreDiscover", "Discover products")}
           </h2>
 
-          <p className="mt-1 text-sm text-stone-500 dark:text-green-100/60">
+          <p className="mt-1 text-sm text-[var(--rx-muted)]">
             {tOr(
               "exploreSearchHint",
               "Find different ways to use agricultural residues."
@@ -70,7 +72,7 @@ export default function ExploreHeader({
 
         {/* Search input */}
         <div className="relative">
-          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg text-stone-400">
+          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg text-[var(--rx-muted)]">
             ⌕
           </span>
 
@@ -86,7 +88,7 @@ export default function ExploreHeader({
               "exploreSearchLabel",
               "Search products and crop residues"
             )}
-            className="w-full rounded-xl border border-stone-200 bg-white py-3.5 pl-12 pr-4 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-green-600 focus:ring-2 focus:ring-green-100 dark:border-green-900 dark:bg-[#17352b] dark:text-white dark:placeholder:text-green-100/40 dark:focus:border-green-400 dark:focus:ring-green-900"
+            className="w-full rounded-xl border border-[var(--rx-border)] bg-[var(--rx-surface)] py-3.5 pl-12 pr-4 text-sm text-[var(--rx-text)] outline-none transition placeholder:text-[var(--rx-muted)] focus:border-[var(--rx-orange)] focus:ring-2 focus:ring-[var(--rx-orange-tint)]"
           />
         </div>
 
@@ -103,8 +105,8 @@ export default function ExploreHeader({
                 aria-pressed={isActive}
                 className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                   isActive
-                    ? "bg-green-700 text-white shadow-sm dark:bg-green-500 dark:text-green-950"
-                    : "border border-stone-200 bg-white text-stone-600 hover:border-green-500 hover:text-green-700 dark:border-green-900 dark:bg-[#17352b] dark:text-green-100 dark:hover:border-green-500"
+                    ? "bg-[var(--rx-green)] text-white shadow-sm"
+                    : "border border-[var(--rx-border)] bg-[var(--rx-surface)] text-[var(--rx-text)] hover:border-[var(--rx-orange)] hover:text-[var(--rx-orange)]"
                 }`}
               >
                 {categoryLabels[category] || category}
@@ -115,11 +117,11 @@ export default function ExploreHeader({
 
         {/* Result count */}
         <p
-          className="text-xs text-stone-500 dark:text-green-100/60"
+          className="text-xs text-[var(--rx-muted)]"
           aria-live="polite"
         >
           {tOr("exploreShowing", "Showing")}{" "}
-          <span className="font-bold text-green-800 dark:text-green-300">
+          <span className="font-bold text-[var(--rx-green)]">
             {resultCount}
           </span>{" "}
           {resultCount === 1

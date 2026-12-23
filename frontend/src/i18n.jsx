@@ -2,6 +2,11 @@ import { createContext, useContext, useState } from 'react'
 
 const DICT = {
   en: {
+    welcome: "Welcome to ResidueX!",
+    welcomeText: "Make better use of your agricultural residues.",
+    readyToManage: "Ready to manage your crop residues?",
+    tellUsAboutYourStraw: "Tell us about your straw and explore the best management options.",
+    addCrop: "+ Add crop details",
     simTag: 'Simulated', simData: 'Simulated data', back: 'Go back', wait: 'Please wait...',
     stepDetails: 'Details', stepConfirm: 'Confirm', stepOptions: 'Options', stepProviders: 'Providers', stepSend: 'Send',
     stepOf: 'Step {n} of {total}: {name}',
@@ -104,8 +109,8 @@ const DICT = {
   hi: {
     welcome: "ResidueX में आपका स्वागत है!",
     welcomeText: "अपनी फसल के अवशेषों का बेहतर प्रबंधन करें।",
-    manageStraw: "क्या आप धान की पराली का प्रबंधन करना चाहते हैं?",
-    manageText: "अपनी पराली की जानकारी दें और विकल्पों की तुलना करें।",
+    readyToManage: "अपनी पराली का बेहतर प्रबंधन करने के लिए तैयार हैं?",
+    tellUsAboutYourStraw: "अपनी पराली की जानकारी दें और उसके प्रबंधन के बेहतर विकल्प जानें।",
     addCrop: "+ फसल का विवरण जोड़ें",
     simTag: 'सिम्युलेटेड', simData: 'सिम्युलेटेड डेटा', back: 'वापस जाएँ', wait: 'कृपया प्रतीक्षा करें...',
     stepDetails: 'विवरण', stepConfirm: 'पुष्टि', stepOptions: 'विकल्प', stepProviders: 'प्रदाता', stepSend: 'भेजें',
@@ -207,6 +212,11 @@ const DICT = {
     exploreBuyerDisclaimer: "उद्योग श्रेणियाँ संभावित उपयोग दर्शाती हैं, सत्यापित खरीदारों या खरीद प्रतिबद्धताओं को नहीं। व्यवसाय की जानकारी, सामग्री की विशेषताओं और व्यावसायिक आवश्यकताओं की स्वतंत्र रूप से जाँच करें।",
   },
   pa: {
+    welcome: "ResidueX ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ!",
+    welcomeText: "ਆਪਣੀ ਫ਼ਸਲੀ ਰਹਿੰਦ-ਖੂੰਹਦ ਦਾ ਬਿਹਤਰ ਪ੍ਰਬੰਧਨ ਕਰੋ।",
+    readyToManage: "ਕੀ ਤੁਸੀਂ ਆਪਣੀ ਪਰਾਲੀ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਨ ਲਈ ਤਿਆਰ ਹੋ?",
+    tellUsAboutYourStraw: "ਸਾਨੂੰ ਆਪਣੀ ਪਰਾਲੀ ਬਾਰੇ ਦੱਸੋ ਅਤੇ ਇਸਦੇ ਬਿਹਤਰ ਪ੍ਰਬੰਧਨ ਦੇ ਵਿਕਲਪ ਜਾਣੋ।",
+    addCrop: "+ ਫ਼ਸਲ ਦੇ ਵੇਰਵੇ ਸ਼ਾਮਲ ਕਰੋ",
     simTag: 'ਸਿਮੂਲੇਟਡ', simData: 'ਸਿਮੂਲੇਟਡ ਡਾਟਾ', back: 'ਵਾਪਸ ਜਾਓ', wait: 'ਕਿਰਪਾ ਕਰਕੇ ਉਡੀਕ ਕਰੋ...',
     stepDetails: 'ਵੇਰਵੇ', stepConfirm: 'ਪੁਸ਼ਟੀ', stepOptions: 'ਵਿਕਲਪ', stepProviders: 'ਪ੍ਰਦਾਤਾ', stepSend: 'ਭੇਜੋ',
     stepOf: 'ਕਦਮ {n}/{total}: {name}',

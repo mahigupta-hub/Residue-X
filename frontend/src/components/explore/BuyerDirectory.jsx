@@ -16,15 +16,24 @@ export default function BuyerDirectory() {
       {/* Section heading */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-green-700 dark:text-green-300">
+          <p
+            className="text-sm font-semibold uppercase tracking-widest"
+            style={{ color: "var(--rx-green)" }}
+          >
             {tOr("exploreConnectDiscover", "Connect & discover")}
           </p>
 
-          <h2 className="mt-2 text-2xl font-bold text-stone-900 dark:text-white sm:text-3xl">
+          <h2
+            className="mt-2 text-2xl font-bold sm:text-3xl"
+            style={{ color: "var(--rx-text)" }}
+          >
             {tOr("exploreBuyersIndustries", "Buyers & Industries")}
           </h2>
 
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600 dark:text-green-100/70">
+          <p
+            className="mt-2 max-w-2xl text-sm leading-6"
+            style={{ color: "var(--rx-muted)" }}
+          >
             {tOr(
               "exploreBuyerIntro",
               "Explore industries that may use agricultural residue-based products and discover potential opportunities."
@@ -32,7 +41,13 @@ export default function BuyerDirectory() {
           </p>
         </div>
 
-        <span className="w-fit rounded-full bg-amber-100 px-3 py-1.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+        <span
+          className="w-fit rounded-full px-3 py-1.5 text-xs font-semibold"
+          style={{
+            background: "var(--rx-orange-tint)",
+            color: "var(--rx-orange)",
+          }}
+        >
           {tOr("exploreVerificationProgress", "Verification in progress")}
         </span>
       </div>
@@ -43,28 +58,46 @@ export default function BuyerDirectory() {
           {exploreBuyers.map((buyer) => (
             <article
               key={buyer.id}
-              className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-green-900 dark:bg-[#17352b]"
+              className="rounded-2xl border p-5 shadow-sm"
+              style={{
+                background: "var(--rx-surface)",
+                borderColor: "var(--rx-border)",
+                color: "var(--rx-text)",
+              }}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="font-bold text-stone-900 dark:text-white">
-                    {buyer.name}
-                  </h3>
+                  <h3 className="font-bold">{buyer.name}</h3>
 
-                  <p className="mt-1 text-sm text-stone-500 dark:text-green-100/60">
+                  <p
+                    className="mt-1 text-sm"
+                    style={{ color: "var(--rx-muted)" }}
+                  >
                     {buyer.industry}
                   </p>
                 </div>
 
-                <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-800 dark:bg-green-900 dark:text-green-200">
+                <span
+                  className="rounded-full px-2.5 py-1 text-xs font-semibold"
+                  style={{
+                    background: "var(--rx-green-tint)",
+                    color: "var(--rx-green)",
+                  }}
+                >
                   {buyer.verificationStatus}
                 </span>
               </div>
 
-              <div className="mt-4 space-y-2 text-sm text-stone-600 dark:text-green-100/75">
+              <div
+                className="mt-4 space-y-2 text-sm"
+                style={{ color: "var(--rx-muted)" }}
+              >
                 {buyer.location && (
                   <p>
-                    <span className="font-semibold">
+                    <span
+                      className="font-semibold"
+                      style={{ color: "var(--rx-text)" }}
+                    >
                       {tOr("exploreLocation", "Location")}:
                     </span>{" "}
                     {buyer.location}
@@ -73,7 +106,10 @@ export default function BuyerDirectory() {
 
                 {buyer.requirements && (
                   <p>
-                    <span className="font-semibold">
+                    <span
+                      className="font-semibold"
+                      style={{ color: "var(--rx-text)" }}
+                    >
                       {tOr("exploreRequirements", "Requirements")}:
                     </span>{" "}
                     {buyer.requirements}
@@ -82,7 +118,10 @@ export default function BuyerDirectory() {
 
                 {buyer.contact && (
                   <p>
-                    <span className="font-semibold">
+                    <span
+                      className="font-semibold"
+                      style={{ color: "var(--rx-text)" }}
+                    >
                       {tOr("exploreContact", "Contact")}:
                     </span>{" "}
                     {buyer.contact}
@@ -93,20 +132,35 @@ export default function BuyerDirectory() {
           ))}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white dark:border-green-900 dark:bg-[#17352b]">
+        <div
+          className="overflow-hidden rounded-3xl border"
+          style={{
+            background: "var(--rx-surface)",
+            borderColor: "var(--rx-border)",
+          }}
+        >
           <div className="flex flex-col items-center px-6 py-10 text-center sm:py-14">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-green-50 text-3xl dark:bg-green-900/50">
+            <div
+              className="flex h-16 w-16 items-center justify-center rounded-2xl text-3xl"
+              style={{ background: "var(--rx-green-tint)" }}
+            >
               🏭
             </div>
 
-            <h3 className="mt-5 text-lg font-bold text-stone-900 dark:text-white">
+            <h3
+              className="mt-5 text-lg font-bold"
+              style={{ color: "var(--rx-text)" }}
+            >
               {tOr(
                 "exploreBuyerComingSoon",
                 "Verified buyer listings coming soon"
               )}
             </h3>
 
-            <p className="mt-2 max-w-md text-sm leading-6 text-stone-600 dark:text-green-100/70">
+            <p
+              className="mt-2 max-w-md text-sm leading-6"
+              style={{ color: "var(--rx-muted)" }}
+            >
               {tOr(
                 "exploreBuyerEmptyDescription",
                 "We're keeping this directory reliable. Buyer details will appear here only after their business information and requirements have been verified."
@@ -117,14 +171,21 @@ export default function BuyerDirectory() {
               {industries.map((industry) => (
                 <div
                   key={industry}
-                  className="rounded-xl bg-stone-50 px-3 py-3 text-xs font-semibold text-stone-700 dark:bg-green-900/40 dark:text-green-100"
+                  className="rounded-xl px-3 py-3 text-xs font-semibold"
+                  style={{
+                    background: "var(--rx-green-tint)",
+                    color: "var(--rx-text)",
+                  }}
                 >
                   {industry}
                 </div>
               ))}
             </div>
 
-            <p className="mt-6 text-xs text-stone-400 dark:text-green-100/50">
+            <p
+              className="mt-6 text-xs"
+              style={{ color: "var(--rx-muted)" }}
+            >
               {tOr("exploreBuyerStatus", buyerDataStatus.status)}
             </p>
           </div>
@@ -132,10 +193,19 @@ export default function BuyerDirectory() {
       )}
 
       {/* Responsible information note */}
-      <div className="flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-900 dark:bg-blue-950/30">
+      <div
+        className="flex items-start gap-3 rounded-2xl border p-4"
+        style={{
+          background: "var(--rx-green-tint)",
+          borderColor: "var(--rx-border)",
+        }}
+      >
         <span className="text-lg">ℹ️</span>
 
-        <p className="text-xs leading-6 text-blue-900 dark:text-blue-100/80">
+        <p
+          className="text-xs leading-6"
+          style={{ color: "var(--rx-text)" }}
+        >
           {tOr(
             "exploreBuyerDisclaimer",
             "Industry categories indicate possible applications, not confirmed buyers or purchase commitments. Always verify business details, material specifications and commercial requirements independently."

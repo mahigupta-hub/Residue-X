@@ -4,6 +4,7 @@ import { useLang } from "../i18n";
 
 export function SimTag({ className = "" }) {
   const { t } = useLang();
+
   return (
     <span
       className={
@@ -17,13 +18,20 @@ export function SimTag({ className = "" }) {
 }
 
 export function Logo({ size = 28 }) {
+  const { theme } = useTheme();
+
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="#c0912f" />
+      <rect
+        width="32"
+        height="32"
+        rx="8"
+        fill={theme === "light" ? "#E99A3C" : "#35A458"}
+      />
       <path
         d="M16 26V11M16 17c-4 0-6-2-6-6 4 0 6 2 6 6zM16 21c4 0 6-2 6-6-4 0-6 2-6 6z"
         fill="none"
-        stroke="#0f3322"
+        stroke={theme === "light" ? "#713A19" : "#10291C"}
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -58,12 +66,28 @@ function Spinner() {
   );
 }
 
-export function PrimaryButton({ loading, className = "", children, ...rest }) {
+export function PrimaryButton({
+  loading,
+  className = "",
+  children,
+  warm = false,
+  ...rest
+}) {
+  const { theme } = useTheme();
+
+  const warmStyles = warm
+    ? theme === "light"
+      ? "bg-[#E9782F] text-white hover:bg-[#D96824]"
+      : "bg-[#348B55] text-white hover:bg-[#287547]"
+    : "bg-field text-white";
+
   return (
     <button
       {...rest}
       className={
-        "flex w-full items-center justify-center gap-2 rounded-2xl bg-field px-5 py-4 text-lg font-bold text-white shadow-lg transition duration-150 active:scale-[0.98] active:brightness-90 disabled:opacity-60 " +
+        "flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 text-lg font-bold shadow-lg transition duration-150 active:scale-[0.98] active:brightness-90 disabled:opacity-60 " +
+        warmStyles +
+        " " +
         className
       }
     >
@@ -74,11 +98,20 @@ export function PrimaryButton({ loading, className = "", children, ...rest }) {
 }
 
 export function SecondaryButton({ className = "", ...rest }) {
+  const { theme } = useTheme();
+
+  const secondaryStyles =
+    theme === "light"
+      ? "border-[#E5A477] active:bg-[#F8E9DC]"
+      : "border-[#348B55] active:bg-[#294A36]";
+
   return (
     <button
       {...rest}
       className={
-        "w-full rounded-2xl border-2 border-field bg-ground px-5 py-3.5 text-lg font-bold text-ink transition duration-150 active:scale-[0.98] active:bg-field-tint " +
+        "w-full rounded-2xl border-2 bg-ground px-5 py-3.5 text-lg font-bold text-ink transition duration-150 active:scale-[0.98] " +
+        secondaryStyles +
+        " " +
         className
       }
     />
@@ -105,6 +138,16 @@ export function Alert({ children }) {
 }
 
 export function Toggle({ on, onChange, label }) {
+  const { theme } = useTheme();
+
+  const activeStyles =
+    theme === "light"
+      ? "border-[#E9782F] bg-[#F8E9DC]"
+      : "border-[#348B55] bg-[#294A36]";
+
+  const switchColor =
+    theme === "light" ? "bg-[#E9782F]" : "bg-[#348B55]";
+
   return (
     <button
       type="button"
@@ -113,7 +156,7 @@ export function Toggle({ on, onChange, label }) {
       onClick={() => onChange(!on)}
       className={
         "flex w-full items-center justify-between rounded-2xl border-2 px-4 py-3 text-left text-ink transition-colors duration-200 active:scale-[0.99] " +
-        (on ? "border-field bg-field-tint" : "border-line bg-ground")
+        (on ? activeStyles : "border-line bg-ground")
       }
     >
       <span className="text-lg font-semibold">{label}</span>
@@ -121,7 +164,7 @@ export function Toggle({ on, onChange, label }) {
       <span
         className={
           "relative h-8 w-14 shrink-0 rounded-full transition-colors duration-200 " +
-          (on ? "bg-field" : "bg-line")
+          (on ? switchColor : "bg-line")
         }
       >
         <span
@@ -159,6 +202,7 @@ function Chevron({ open }) {
 
 export function Disclosure({ head, children, className = "" }) {
   const [open, setOpen] = useState(false);
+
   return (
     <div className={className}>
       <button
@@ -170,6 +214,7 @@ export function Disclosure({ head, children, className = "" }) {
         <span className="min-w-0 flex-1">{head}</span>
         <Chevron open={open} />
       </button>
+
       <div
         className={
           "grid transition-[grid-template-rows] duration-300 ease-out " +
@@ -184,22 +229,30 @@ export function Disclosure({ head, children, className = "" }) {
 
 export function CountUp({ to, format = (n) => n }) {
   const [v, setV] = useState(0);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setV(to);
       return;
     }
+
     let raf;
     let start;
+
     const tick = (ts) => {
       if (start === undefined) start = ts;
+
       const p = Math.min(1, (ts - start) / 800);
       setV(to * (1 - Math.pow(1 - p, 3)));
+
       if (p < 1) raf = requestAnimationFrame(tick);
     };
+
     raf = requestAnimationFrame(tick);
+
     return () => cancelAnimationFrame(raf);
   }, [to]);
+
   return <>{format(v)}</>;
 }
 
@@ -212,6 +265,7 @@ const LANG_OPTS = [
 export function LangToggle() {
   const { lang, setLang } = useLang();
   const i = LANG_OPTS.findIndex((o) => o.code === lang);
+
   return (
     <div
       role="radiogroup"
@@ -223,6 +277,7 @@ export function LangToggle() {
         className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-white shadow transition-transform duration-300 ease-out"
         style={{ transform: `translateX(${i * 100}%)` }}
       />
+
       {LANG_OPTS.map((o) => (
         <button
           key={o.code}
@@ -231,7 +286,7 @@ export function LangToggle() {
           onClick={() => setLang(o.code)}
           className={
             "relative z-10 px-3 py-1.5 transition-colors duration-200 " +
-            (lang === o.code ? "text-field" : "text-white")
+            (lang === o.code ? "text-[#A65B2B]" : "text-white")
           }
         >
           {o.label}
@@ -253,9 +308,19 @@ export function Shell({ step, screenKey, onBack, children }) {
   const { t } = useLang();
   const { theme } = useTheme();
 
+  const headerGradient =
+    theme === "light"
+      ? "from-[#D96824] to-[#EF9146]"
+      : "from-[#153D2B] to-[#28734B]";
+
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col bg-ground text-ink transition-colors duration-300">
-      <header className="relative overflow-hidden rounded-b-3xl bg-linear-to-br from-field-dark to-field px-4 pb-5 pt-3 text-white shadow-lg">
+      <header
+        className={
+          "relative overflow-hidden rounded-b-3xl bg-linear-to-br px-4 pb-5 pt-3 text-white shadow-lg " +
+          headerGradient
+        }
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -290,6 +355,7 @@ export function Shell({ step, screenKey, onBack, children }) {
               )}
 
               <Logo />
+
               <span className="text-lg font-extrabold tracking-tight">
                 ResidueX
               </span>
@@ -300,7 +366,7 @@ export function Shell({ step, screenKey, onBack, children }) {
 
           <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/20">
             <div
-              className="h-full rounded-full bg-straw transition-[width] duration-500"
+              className="h-full rounded-full bg-[#A8D5B5] transition-[width] duration-500"
               style={{
                 width: ((step + 1) / STEP_KEYS.length) * 100 + "%",
               }}

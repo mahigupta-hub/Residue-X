@@ -1,3 +1,4 @@
+
 import "../styles/explore.css";
 import { useMemo, useState } from "react";
 
@@ -60,20 +61,33 @@ export default function Explore() {
       <section>
         <div className="mb-5 flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-stone-900 dark:text-white">
+            <h2
+              className="text-xl font-bold"
+              style={{ color: "var(--rx-text)" }}
+            >
               Explore product opportunities
             </h2>
 
-            <p className="mt-1 text-sm text-stone-500 dark:text-green-100/60">
+            <p
+              className="mt-1 text-sm"
+              style={{ color: "var(--rx-muted)" }}
+            >
               Discover what your agricultural residues could become.
             </p>
           </div>
 
-          <span className="hidden rounded-full bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-800 dark:bg-green-900/50 dark:text-green-200 sm:inline-flex">
+          <span
+            className="hidden rounded-full px-3 py-1.5 text-xs font-semibold sm:inline-flex"
+            style={{
+              background: "var(--rx-green-tint)",
+              color: "var(--rx-green)",
+            }}
+          >
             {filteredProducts.length} results
           </span>
         </div>
 
+        {/* Product cards */}
         {filteredProducts.length > 0 ? (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {filteredProducts.map((product) => (
@@ -85,14 +99,27 @@ export default function Explore() {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-12 text-center dark:border-green-900 dark:bg-[#17352b]">
+          /* Empty search state */
+          <div
+            className="rounded-2xl border border-dashed px-6 py-12 text-center"
+            style={{
+              background: "var(--rx-surface)",
+              borderColor: "var(--rx-border)",
+            }}
+          >
             <div className="text-4xl">🔎</div>
 
-            <h3 className="mt-4 text-lg font-bold text-stone-900 dark:text-white">
+            <h3
+              className="mt-4 text-lg font-bold"
+              style={{ color: "var(--rx-text)" }}
+            >
               No products found
             </h3>
 
-            <p className="mt-2 text-sm text-stone-500 dark:text-green-100/60">
+            <p
+              className="mt-2 text-sm"
+              style={{ color: "var(--rx-muted)" }}
+            >
               Try another search term or select a different category.
             </p>
 
@@ -102,7 +129,11 @@ export default function Explore() {
                 setSearchQuery("");
                 setActiveCategory("All");
               }}
-              className="mt-5 rounded-xl bg-green-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-green-800 dark:bg-green-500 dark:text-green-950"
+              className="mt-5 rounded-xl px-5 py-2.5 text-sm font-semibold transition hover:brightness-110"
+              style={{
+                background: "var(--rx-green)",
+                color: "var(--rx-green-dark)",
+              }}
             >
               Clear filters
             </button>
@@ -111,7 +142,10 @@ export default function Explore() {
       </section>
 
       {/* Buyer and industry directory */}
-      <div className="border-t border-stone-200 pt-9 dark:border-green-900">
+      <div
+        className="border-t pt-9"
+        style={{ borderColor: "var(--rx-border)" }}
+      >
         <BuyerDirectory />
       </div>
 

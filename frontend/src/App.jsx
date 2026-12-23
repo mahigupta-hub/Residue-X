@@ -214,7 +214,7 @@ function Main() {
             {t("welcomeText")}
           </p>
 
-          <div className="mt-8 rounded-2xl border border-[var(--rx-border)] bg-[var(--rx-orange-tint)] p-5 text-[var(--rx-text)]">
+          <div className="mt-8 rounded-2xl border border-[var(--rx-border)] bg-[var(--rx-surface)] p-6 text-[var(--rx-text)] shadow-sm transition-colors duration-300">
             <h3 className="text-xl font-bold">{t("readyToManage")}</h3>
 
             <p className="mt-2 text-[var(--rx-muted)]">
@@ -223,7 +223,7 @@ function Main() {
 
             <button
               onClick={() => setScreen("intake")}
-              className="mt-5 w-full rounded-xl bg-[var(--rx-orange)] px-5 py-4 text-lg font-bold text-[#17261d] transition-opacity hover:opacity-90"
+              className="mt-5 w-full rounded-xl bg-[var(--rx-orange)] px-5 py-4 text-lg font-bold text-[#17261d] transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rx-orange)]"
             >
               {t("addCrop")}
             </button>

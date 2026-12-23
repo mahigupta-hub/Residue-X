@@ -1,9 +1,22 @@
+
+/* ==========================================
+   RESIDUE-X — EXPLORE PAGE
+   Supports global light and dark themes
+========================================== */
+
 /* Main page */
 .explore-page {
   width: 100%;
   min-width: 0;
+  min-height: 100%;
   isolation: isolate;
-  color: var(--color-ink);
+
+  background: var(--rx-bg);
+  color: var(--rx-text);
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 /* Smooth interactions */
@@ -19,7 +32,7 @@
 /* Keyboard accessibility */
 .explore-page button:focus-visible,
 .explore-page input:focus-visible {
-  outline: 3px solid var(--color-straw);
+  outline: 3px solid var(--rx-orange);
   outline-offset: 3px;
 }
 
@@ -36,11 +49,23 @@
   }
 }
 
+/* Product cards */
 .explore-card {
   animation: explore-card-enter 0.35s ease both;
-  border-color: var(--color-line);
+
+  background: var(--rx-surface);
+  color: var(--rx-text);
+
+  border: 1px solid var(--rx-border);
   border-radius: 1.5rem;
-  box-shadow: 0 12px 32px -16px rgba(23, 38, 29, 0.28);
+
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.18);
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 /* Product image */
@@ -50,10 +75,10 @@
   object-fit: cover;
 }
 
-/* Product details modal scrollbar */
+/* Product details modal */
 .explore-modal-scroll {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-straw) transparent;
+  scrollbar-color: var(--rx-orange) transparent;
 }
 
 .explore-modal-scroll::-webkit-scrollbar {
@@ -61,7 +86,7 @@
 }
 
 .explore-modal-scroll::-webkit-scrollbar-thumb {
-  background: var(--color-straw);
+  background: var(--rx-orange);
   border-radius: 10px;
 }
 
