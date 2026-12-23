@@ -11,7 +11,7 @@ from .db import SessionLocal, engine, get_db
 from .economics import CaseIn, QuoteRec, evaluate_all, load_params
 from .importer import import_default, import_providers_csv
 from .intake import extract_fields, missing_fields, readback
-from .models import Base, FarmerCase, Provider, Quote
+from .models import Base, Farmer, FarmerCase, Provider, Quote
 from fastapi.middleware.cors import CORSMiddleware
 
 DISCLAIMER = ("Prototype: public data plus clearly labelled simulated providers and quotes. "
@@ -116,6 +116,47 @@ def verify_demo_otp(body: dict):
         "status": "verified",
         "message": "Mobile number verified successfully",
     }
+
+
+@app.post("/farmers")
+def create_farmer(data: schemas.FarmerCreate, db: Session = Depends(get_db)):
+    existing_farmer = db.query(Farmer).filter(
+        Farmer.mobile == data.mobile
+    ).first()
+
+    if existing_farmer:
+        existing_farmer.name = data.name
+        db.commit()
+        db.refresh(existing_farmer)
+        return {
+            "status": "success",
+            "message": "Farmer profile updated",
+            "farmer": {
+                "name": existing_farmer.name,
+                "mobile": existing_farmer.mobile
+            }
+        }
+
+    farmer = Farmer(
+        name=data.name,
+        mobile=data.mobile,
+        created_at=datetime.now(timezone.utc).isoformat()
+    )
+
+    db.add(farmer)
+    db.commit()
+    db.refresh(farmer)
+
+    return {
+        "status": "success",
+        "message": "Farmer profile created",
+        "farmer": {
+            "name": farmer.name,
+            "mobile": farmer.mobile
+        }
+    }
+
+
 
 @app.get("/health")
 def health():
