@@ -32,7 +32,7 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ provider_ids: [providerId], approved: true }),
     }),
-      sendOtp: (mobile) =>
+  sendOtp: (mobile) =>
     request("/auth/send-otp", {
       method: "POST",
       body: JSON.stringify({ mobile }),
@@ -42,5 +42,10 @@ export const api = {
     request("/auth/verify-otp", {
       method: "POST",
       body: JSON.stringify({ mobile, otp }),
+    }),
+  createFarmer: (name, mobile) =>
+    request("/farmers", {
+      method: "POST",
+      body: JSON.stringify({ name, mobile }),
     }),
 };

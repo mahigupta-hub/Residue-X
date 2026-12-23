@@ -1,30 +1,65 @@
-@import url('https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap");
 @import "tailwindcss";
 
+:root {
+  --rx-bg: #f5f7f2;
+  --rx-surface: #ffffff;
+  --rx-text: #17261d;
+  --rx-muted: #647166;
+  --rx-border: #dce4d9;
+  --rx-green: #1d5a3a;
+  --rx-green-dark: #0f3322;
+  --rx-green-tint: #e3eee6;
+  --rx-orange: #e87824;
+  --rx-orange-tint: #fff0e3;
+  --rx-cost: #a8341c;
+  --rx-sim: #3b4a8c;
+}
+
+[data-theme="dark"] {
+  --rx-bg: #10251b;
+  --rx-surface: #193629;
+  --rx-text: #f2f7f1;
+  --rx-muted: #b6c8ba;
+  --rx-border: #355442;
+  --rx-green: #8ac49b;
+  --rx-green-dark: #10251b;
+  --rx-green-tint: #244b35;
+  --rx-orange: #ffad62;
+  --rx-orange-tint: #493322;
+  --rx-cost: #ff9b82;
+  --rx-sim: #b7baff;
+}
+
 @theme {
-  --font-sans: 'Mukta', 'Noto Sans Gurmukhi', system-ui, sans-serif;
+  --font-sans: "Mukta", "Noto Sans Gurmukhi", system-ui, sans-serif;
 
-  --color-field: #F28C28;
-  --color-field-dark: #A84F08;
-  --color-field-tint: #FFF1E6;
+  --color-field: var(--rx-green);
+  --color-field-dark: var(--rx-green-dark);
+  --color-field-tint: var(--rx-green-tint);
 
-  --color-straw: #F28C28;
-  --color-ground: #FFFFFF;
-  --color-ink: #171717;
-  --color-muted: #666666;
-  --color-line: #E5E5E5;
+  --color-straw: var(--rx-orange);
+  --color-ground: var(--rx-bg);
+  --color-ink: var(--rx-text);
+  --color-muted: var(--rx-muted);
+  --color-line: var(--rx-border);
 
-  --color-cost: #B42318;
-  --color-sim: #555555;
+  --color-cost: var(--rx-cost);
+  --color-sim: var(--rx-sim);
 }
 
 html {
-  background: var(--color-ground);
+  background: var(--rx-bg);
+  color: var(--rx-text);
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  color: var(--color-ink);
+  background: var(--rx-bg);
+  color: var(--rx-text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 :focus-visible {
@@ -33,15 +68,29 @@ body {
 }
 
 @keyframes screen-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes draw {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @utility screen-in {
@@ -56,15 +105,18 @@ body {
   stroke-dashoffset: 40;
   animation: draw 0.5s 0.2s ease-out forwards;
 }
+
 @utility card {
   border-radius: 1.5rem;
-  background: #fff;
-  border: 1px solid var(--color-line);
-  box-shadow: 0 12px 32px -16px rgba(23, 38, 29, 0.28);
+  background: var(--rx-surface);
+  color: var(--rx-text);
+  border: 1px solid var(--rx-border);
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.18);
 }
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
