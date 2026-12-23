@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ActionBar, Alert, PrimaryButton, Toggle } from '../components/ui'
 import { useLang } from '../i18n'
+import VoiceInput from '../components/VoiceInput'
 
 const VILLAGES = ['Sangrur', 'Sunam', 'Dhuri', 'Bhawanigarh']
 
@@ -60,7 +61,7 @@ function NumberField({ label, unit, value, onChange }) {
 }
 
 export default function Intake({ onSubmit, loading, error }) {
-  const { t, tOr } = useLang()
+  const { lang, t, tOr } = useLang()
   const [active, setActive] = useState(null)
   const [quantity, setQuantity] = useState(5)
   const [village, setVillage] = useState('Sangrur')
@@ -68,6 +69,99 @@ export default function Intake({ onSubmit, loading, error }) {
   const [baler, setBaler] = useState(false)
   const [tractor, setTractor] = useState(false)
   const [pool, setPool] = useState([])
+
+  function handleVoiceApply(text) {
+  const spoken = text.toLowerCase()
+
+  // Extract quantity in tonnes
+const quantityWords = [
+  { words: ['एक', 'ਇੱਕ', 'ਇਕ'], value: 1 },
+  { words: ['दो', 'ਦੋ'], value: 2 },
+  { words: ['तीन', 'ਤਿੰਨ'], value: 3 },
+  { words: ['चार', 'ਚਾਰ'], value: 4 },
+  { words: ['पांच', 'पाँच', 'ਪੰਜ'], value: 5 },
+  { words: ['छह', 'छः', 'ਛੇ'], value: 6 },
+  { words: ['सात', 'ਸੱਤ'], value: 7 },
+  { words: ['आठ', 'ਅੱਠ'], value: 8 },
+  { words: ['नौ', 'नौਂ', 'ਨੌਂ'], value: 9 },
+  { words: ['दस', 'ਦਸ'], value: 10 },
+]
+
+const hasTonnes =
+  /tonnes?|tons?|टन|ਟਨ/i.test(spoken)
+
+const digitMatch = spoken.match(
+  /(\d+(?:\.\d+)?)\s*(?:tonnes?|tons?|टन|ਟਨ)/i
+)
+
+const wordMatch = quantityWords.find(({ words }) =>
+  words.some((word) => spoken.includes(word))
+)
+
+if (digitMatch) {
+  setQuantity(Number(digitMatch[1]))
+  setActive(null)
+} else if (hasTonnes && wordMatch) {
+  setQuantity(wordMatch.value)
+  setActive(null)
+}
+
+  // Match village names
+const VILLAGE_ALIASES = {
+  Sangrur: ['sangrur', 'संगरूर', 'ਸੰਗਰੂਰ'],
+  Sunam: ['sunam', 'सुनाम', 'ਸੁਨਾਮ'],
+  Dhuri: ['dhuri', 'धूरी', 'ਧੂਰੀ'],
+  Bhawanigarh: ['bhawanigarh', 'भवानीगढ़', 'ਭਵਾਨੀਗੜ੍ਹ'],
+}
+
+const normalizedSpoken = spoken.normalize('NFC').toLocaleLowerCase()
+
+const villageMatch = Object.entries(VILLAGE_ALIASES).find(
+  ([village, aliases]) =>
+    aliases.some((alias) =>
+      normalizedSpoken.includes(
+        alias.normalize('NFC').toLocaleLowerCase()
+      )
+    )
+)
+
+if (villageMatch) {
+  setVillage(villageMatch[0])
+  setActive(null)
+}
+
+  // Extract deadline in days
+  const daysMatch = spoken.match(/(\d+)\s*(?:days?|दिन|ਦਿਨ)/i)
+
+  if (daysMatch) {
+    setDays(Number(daysMatch[1]))
+    setActive(null)
+  }
+
+ // Detect machinery
+    const machineryText = spoken.normalize('NFC').toLocaleLowerCase()
+
+    const mentionsBaler =
+      /\bbaler\b/i.test(spoken) ||
+      machineryText.includes('\u092c\u0947\u0932\u0930') ||
+      machineryText.includes('\u0a2c\u0a48\u0a32\u0a30') ||
+      machineryText.includes('ਬੈਲਰ')
+
+    const mentionsTractor =
+      /\btractor\b/i.test(spoken) ||
+      machineryText.includes('\u091f\u094d\u0930\u0948\u0915\u094d\u091f\u0930') ||
+      machineryText.includes('\u0a1f\u0a30\u0a48\u0a15\u0a1f\u0a30')
+
+    if (mentionsBaler) {
+      setBaler(true)
+      setActive(null)
+    }
+
+    if (mentionsTractor) {
+      setTractor(true)
+      setActive(null)
+    }
+  }
 
   function loadPersona(key) {
     const p = PERSONAS[key]
@@ -125,26 +219,10 @@ export default function Intake({ onSubmit, loading, error }) {
           </p>
         </section>
 
-        <button
-          disabled
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line bg-white px-4 py-3.5 text-lg font-semibold text-muted"
-        >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="9" y="3" width="6" height="12" rx="3" />
-            <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-          </svg>
-          {t('speak')}
-        </button>
+        <VoiceInput
+          lang={lang}
+          onApply={handleVoiceApply}
+        />
 
         <NumberField
           label={t('qtyLabel')}
