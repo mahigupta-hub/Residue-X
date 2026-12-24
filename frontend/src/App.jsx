@@ -32,7 +32,7 @@ const BACK = {
 
 function Main() {
   const { lang, setLang, t } = useLang();
-  const { theme, setTheme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [screen, setScreen] = useState("signup");
@@ -134,7 +134,6 @@ function Main() {
     );
   }
 
-  // Profile screen from Priyanshi's branch
   if (screen === "profile") {
     return (
       <Profile
@@ -152,7 +151,6 @@ function Main() {
     );
   }
 
-  // Explore screen from your branch
   if (screen === "explore") {
     return (
       <div className="min-h-screen bg-[#FAFAF8] text-[#202020]">
@@ -176,8 +174,7 @@ function Main() {
 
   if (screen === "dashboard") {
     return (
-      <div className="relative min-h-screen w-full max-w-none bg-ground text-ink transition-colors duration-300">
-        {/* TOP NAVIGATION */}
+      <div className="relative mx-auto min-h-screen w-full max-w-md bg-ground text-ink transition-colors duration-300">
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--rx-border)] bg-[var(--rx-surface)] px-5 py-4 text-[var(--rx-text)]">
           <div className="flex items-center gap-2">
             <span className="text-2xl">🌾</span>
@@ -206,31 +203,37 @@ function Main() {
           </div>
         </header>
 
-        {/* DASHBOARD CONTENT */}
-        <main className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 sm:py-12 lg:px-12">
-          <h2 className="text-3xl font-extrabold">{t("welcome")}</h2>
+        <main className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-8 sm:py-10 lg:px-12">
+          <section className="mb-6">
+            <h2 className="text-2xl font-extrabold leading-tight sm:text-3xl">
+              {t("welcome")}
+            </h2>
 
-          <p className="mt-3 text-[var(--rx-muted)]">
-            {t("welcomeText")}
-          </p>
-
-          <div className="mt-8 rounded-2xl border border-[var(--rx-border)] bg-[var(--rx-surface)] p-6 text-[var(--rx-text)] shadow-sm transition-colors duration-300">
-            <h3 className="text-xl font-bold">{t("readyToManage")}</h3>
-
-            <p className="mt-2 text-[var(--rx-muted)]">
-              {t("tellUsAboutYourStraw")}
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--rx-muted)] sm:text-base">
+              {t("welcomeText")}
             </p>
+          </section>
 
-            <button
-              onClick={() => setScreen("intake")}
-              className="mt-5 w-full rounded-xl bg-[var(--rx-orange)] px-5 py-4 text-lg font-bold text-[#17261d] transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rx-orange)]"
-            >
-              {t("addCrop")}
-            </button>
+          <div className="rounded-2xl border border-[var(--rx-border)] bg-[var(--rx-surface)] p-4 shadow-sm transition-colors duration-300 sm:p-7">
+            <div className="flex flex-col gap-3">
+              <h3 className="text-lg font-bold leading-snug sm:text-xl">
+                {t("readyToManage")}
+              </h3>
+
+              <p className="text-sm leading-relaxed text-[var(--rx-muted)] sm:text-base">
+                {t("tellUsAboutYourStraw")}
+              </p>
+
+              <button
+                onClick={() => setScreen("intake")}
+                className="mt-2 min-h-12 w-full rounded-xl bg-[var(--rx-orange)] px-4 py-3 text-base font-bold text-[#17261d] transition hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rx-orange)] sm:mt-3 sm:py-4 sm:text-lg"
+              >
+                {t("addCrop")}
+              </button>
+            </div>
           </div>
         </main>
 
-        {/* SIDEBAR OVERLAY */}
         {menuOpen && (
           <div className="fixed inset-0 z-50 flex">
             <button
@@ -283,7 +286,6 @@ function Main() {
                   <span className="ml-2 text-xs">(Coming next)</span>
                 </div>
 
-                {/* Explore navigation from your branch */}
                 <button
                   onClick={() => {
                     setMenuOpen(false);

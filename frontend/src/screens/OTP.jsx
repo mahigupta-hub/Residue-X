@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 export default function OTP({
@@ -29,17 +30,26 @@ export default function OTP({
         </h1>
 
         <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-          Enter the 6-digit verification code generated for your mobile number.
+          Enter the 6-digit verification code to continue.
         </p>
 
-        <div className="mt-4 rounded-xl bg-orange-50 border border-orange-200 p-3">
-          <p className="text-sm text-orange-800">
-            Demo mode: Check the Backend terminal for your OTP.
+        {/* Hackathon demo OTP */}
+        <div className="mt-5 rounded-xl bg-orange-50 border border-orange-200 p-4">
+          <p className="text-xs font-bold uppercase tracking-wider text-orange-700">
+            Demo OTP
+          </p>
+          <p className="mt-2 text-3xl font-extrabold tracking-[0.3em] text-orange-600">
+            123456
+          </p>
+          <p className="mt-2 text-xs text-orange-800">
+            Use this code to verify your mobile number.
           </p>
         </div>
 
         {mobile && (
-          <p className="mt-3 font-semibold text-neutral-800">+91 {mobile}</p>
+          <p className="mt-4 font-semibold text-neutral-800">
+            +91 {mobile}
+          </p>
         )}
 
         <form onSubmit={handleSubmit} className="mt-7 space-y-5">
@@ -62,7 +72,9 @@ export default function OTP({
             />
           </div>
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && (
+            <p className="text-sm text-red-600">{error}</p>
+          )}
 
           <button
             type="submit"
