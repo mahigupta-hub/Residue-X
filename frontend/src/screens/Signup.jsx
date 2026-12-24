@@ -1,8 +1,8 @@
-
 import { useState } from "react";
 import farmerImage from "../assets/farmer-signup.webp";
 
-export default function Signup({ onContinue, loading = false, error = "" }) {  const [name, setName] = useState("");
+export default function Signup({ onContinue, loading = false, error = "" }) {
+  const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
 
   function handleSubmit(e) {
@@ -17,14 +17,14 @@ export default function Signup({ onContinue, loading = false, error = "" }) {  c
 
   return (
     <main
-        className="relative flex min-h-[100svh] w-full items-center justify-center overflow-x-hidden px-4 py-8 sm:p-8 bg-cover bg-[center_40%]"
-        style={{ backgroundImage: `url(${farmerImage})` }}
+      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-x-hidden px-4 py-8 sm:p-8 bg-cover bg-[center_40%]"
+      style={{ backgroundImage: `url(${farmerImage})` }}
     >
       {/* Background overlay */}
       <div className="absolute inset-0 bg-black/35" />
 
       {/* Signup card */}
-        <section className="relative z-10 w-full max-w-[340px] sm:max-w-md bg-white rounded-3xl p-6 sm:p-9 shadow-2xl">
+      <section className="relative z-10 w-full max-w-[340px] sm:max-w-md bg-white rounded-3xl p-6 sm:p-9 shadow-2xl">
         <div className="mb-8">
           <p className="text-sm font-bold tracking-widest text-orange-600 uppercase">
             ResidueX
@@ -40,7 +40,6 @@ export default function Signup({ onContinue, loading = false, error = "" }) {  c
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-
           <div>
             <label className="block text-sm font-semibold text-neutral-800 mb-2">
               Farmer's full name
@@ -53,7 +52,7 @@ export default function Signup({ onContinue, loading = false, error = "" }) {  c
               placeholder="Enter your name"
               autoComplete="name"
               required
-              className="w-full rounded-xl border border-neutral-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+              className="w-full rounded-xl border border-neutral-300 px-4 py-3 text-neutral-900 placeholder:text-neutral-400 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
             />
           </div>
 
@@ -77,27 +76,23 @@ export default function Signup({ onContinue, loading = false, error = "" }) {  c
                 placeholder="10-digit mobile number"
                 autoComplete="tel-national"
                 required
-                className="min-w-0 flex-1 px-3 py-3 outline-none"
+                className="min-w-0 flex-1 px-3 py-3  text-neutral-900 placeholder:text-neutral-400 outline-none"
               />
             </div>
           </div>
-        {error && (
-            <p className="text-sm text-red-600">{error}</p>
-          )}
-        <button
+          {error && <p className="text-sm text-red-600">{error}</p>}
+          <button
             type="submit"
             disabled={loading}
             className="w-full rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold py-3.5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
+          >
             {loading ? "Sending OTP..." : "Continue"}
-        </button>
-
+          </button>
         </form>
 
         <p className="text-xs text-center text-neutral-500 mt-6">
           Your information will be used to create your farmer profile.
         </p>
-
       </section>
     </main>
   );

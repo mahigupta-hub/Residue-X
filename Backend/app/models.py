@@ -51,3 +51,11 @@ class FarmerCase(Base):
     preferences: Mapped[list] = mapped_column(JSON, default=list)
     pool_farms: Mapped[list] = mapped_column(JSON, default=list)
     confirmed: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class Farmer(Base):
+    __tablename__ = "farmer"
+
+    mobile: Mapped[str] = mapped_column(String(10), primary_key=True)
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    created_at: Mapped[Optional[str]] = mapped_column(String, nullable=True)

@@ -48,6 +48,7 @@ class QuoteRec:
 
 @dataclass
 class CaseIn:
+    crop: Optional[str] = "paddy"
     quantity_tonnes: Optional[float] = None
     village: Optional[str] = None
     deadline_days: Optional[int] = None
@@ -365,7 +366,21 @@ def eval_pool(case: CaseIn, quotes, params, origin) -> dict:
 
 
 # ----------------------------------------------------------------- entry point
+
 def evaluate_all(case: CaseIn, quotes: list, params: dict) -> list:
+    # Current economic calculations are validated only for paddy straw.
+    if getattr(case, "crop", "paddy") not in (None, "", "paddy"):
+        crop_name = case.crop.replace("_", " ").title()
+        reason = (
+            f"{crop_name} is recorded, but crop-specific conversion "
+            "rates and verified pricing are not yet available. "
+            "Please obtain local quotes before estimating outcomes."
+        )
+        return [
+            make_option(pw, "needs_input", params, reasons=[reason])
+            for pw in PATHWAYS
+        ]
+
     missing = []
     if case.quantity_tonnes is None:
         missing.append("quantity")
@@ -377,8 +392,10 @@ def evaluate_all(case: CaseIn, quotes: list, params: dict) -> list:
         if origin is None:
             missing.append(f"village '{case.village}' is not recognised")
     if missing:
-        return [make_option(pw, "needs_input", params, reasons=["Missing: " + ", ".join(missing)])
-                for pw in PATHWAYS]
+        return [
+            make_option(pw, "needs_input", params, reasons=["Missing: " + ", ".join(missing)])
+            for pw in PATHWAYS
+        ]
     return [
         eval_in_situ(case, quotes, params, origin),
         eval_sale("sell", ("Buyer",), case, quotes, params, origin),

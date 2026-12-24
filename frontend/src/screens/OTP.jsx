@@ -1,7 +1,12 @@
-
 import { useState } from "react";
 
-export default function OTP({ mobile, onVerify, onBack, loading = false, error = "" }) {
+export default function OTP({
+  mobile,
+  onVerify,
+  onBack,
+  loading = false,
+  error = "",
+}) {
   const [otp, setOtp] = useState("");
 
   function handleSubmit(e) {
@@ -15,7 +20,6 @@ export default function OTP({ mobile, onVerify, onBack, loading = false, error =
   return (
     <main className="min-h-[100svh] flex items-center justify-center px-4 py-8 bg-neutral-100">
       <section className="w-full max-w-[380px] rounded-3xl bg-white p-7 sm:p-9 shadow-xl">
-
         <p className="text-sm font-bold tracking-widest text-orange-600 uppercase">
           ResidueX
         </p>
@@ -25,23 +29,20 @@ export default function OTP({ mobile, onVerify, onBack, loading = false, error =
         </h1>
 
         <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-        Enter the 6-digit verification code generated for your mobile number.
+          Enter the 6-digit verification code generated for your mobile number.
         </p>
 
         <div className="mt-4 rounded-xl bg-orange-50 border border-orange-200 p-3">
-        <p className="text-sm text-orange-800">
+          <p className="text-sm text-orange-800">
             Demo mode: Check the Backend terminal for your OTP.
-        </p>
+          </p>
         </div>
 
         {mobile && (
-          <p className="mt-3 font-semibold text-neutral-800">
-            +91 {mobile}
-          </p>
+          <p className="mt-3 font-semibold text-neutral-800">+91 {mobile}</p>
         )}
 
         <form onSubmit={handleSubmit} className="mt-7 space-y-5">
-
           <div>
             <label className="mb-2 block text-sm font-semibold text-neutral-800">
               Enter OTP
@@ -56,14 +57,12 @@ export default function OTP({ mobile, onVerify, onBack, loading = false, error =
                 setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
               }
               placeholder="● ● ● ● ● ●"
-              className="w-full rounded-xl border border-neutral-300 px-4 py-4 text-center text-xl tracking-[0.5em] outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+              className="w-full rounded-xl border border-neutral-300 px-4 py-4 text-center text-xl tracking-[0.5em] text-neutral-900 placeholder:text-neutral-400 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
               required
             />
           </div>
 
-          {error && (
-            <p className="text-sm text-red-600">{error}</p>
-          )}
+          {error && <p className="text-sm text-red-600">{error}</p>}
 
           <button
             type="submit"
@@ -72,7 +71,6 @@ export default function OTP({ mobile, onVerify, onBack, loading = false, error =
           >
             {loading ? "Verifying..." : "Verify & Continue"}
           </button>
-
         </form>
 
         <button
@@ -82,7 +80,6 @@ export default function OTP({ mobile, onVerify, onBack, loading = false, error =
         >
           Change mobile number
         </button>
-
       </section>
     </main>
   );

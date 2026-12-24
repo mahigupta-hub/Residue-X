@@ -11,7 +11,7 @@ from .db import SessionLocal, engine, get_db
 from .economics import CaseIn, QuoteRec, evaluate_all, load_params
 from .importer import import_default, import_providers_csv
 from .intake import extract_fields, missing_fields, readback
-from .models import Base, FarmerCase, Provider, Quote
+from .models import Base, Farmer, FarmerCase, Provider, Quote
 from fastapi.middleware.cors import CORSMiddleware
 
 DISCLAIMER = ("Prototype: public data plus clearly labelled simulated providers and quotes. "
@@ -117,6 +117,47 @@ def verify_demo_otp(body: dict):
         "message": "Mobile number verified successfully",
     }
 
+
+@app.post("/farmers")
+def create_farmer(data: schemas.FarmerCreate, db: Session = Depends(get_db)):
+    existing_farmer = db.query(Farmer).filter(
+        Farmer.mobile == data.mobile
+    ).first()
+
+    if existing_farmer:
+        existing_farmer.name = data.name
+        db.commit()
+        db.refresh(existing_farmer)
+        return {
+            "status": "success",
+            "message": "Farmer profile updated",
+            "farmer": {
+                "name": existing_farmer.name,
+                "mobile": existing_farmer.mobile
+            }
+        }
+
+    farmer = Farmer(
+        name=data.name,
+        mobile=data.mobile,
+        created_at=datetime.now(timezone.utc).isoformat()
+    )
+
+    db.add(farmer)
+    db.commit()
+    db.refresh(farmer)
+
+    return {
+        "status": "success",
+        "message": "Farmer profile created",
+        "farmer": {
+            "name": farmer.name,
+            "mobile": farmer.mobile
+        }
+    }
+
+
+
 @app.get("/health")
 def health():
     return {"status": "ok", "disclaimer": DISCLAIMER}
@@ -174,9 +215,12 @@ def load_quotes(db: Session) -> list:
 @app.get("/cases/{case_id}/options")
 def options(case_id: int, db: Session = Depends(get_db)):
     c = get_case(db, case_id)
-    case = CaseIn(quantity_tonnes=c.quantity_tonnes, village=c.village, deadline_days=c.deadline_days,
-                  machinery=c.machinery or [], residue_condition=c.residue_condition,
-                  pool_farms=c.pool_farms or [])
+    case = CaseIn(crop=c.crop or "paddy",
+              quantity_tonnes=c.quantity_tonnes, village=c.village,
+              deadline_days=c.deadline_days,
+              machinery=c.machinery or [],
+              residue_condition=c.residue_condition,
+              pool_farms=c.pool_farms or [])
     return {"case_id": c.id, "confirmed": c.confirmed, "readback": readback(case_fields(c)),
             "options": evaluate_all(case, load_quotes(db), load_params()), "disclaimer": DISCLAIMER}
 
@@ -216,7 +260,7 @@ def enquiry_draft(case_id: int, body: schemas.EnquiryDraftBody, db: Session = De
         drafts.append({
             "provider_id": p.id, "provider_name": p.name, "source_tag": p.source_tag,
             "draft": (f"Hello {p.name}. A farmer in {c.village} has about {c.quantity_tonnes:g} tonnes of "
-                      f"paddy straw and needs it handled within {c.deadline_days} days. "
+                      f"{(c.crop or 'paddy').replace('_', ' ')} residue and needs it handled within {c.deadline_days} days. "
                       f"Please share your price, minimum lot and earliest pickup date.")
             if c.quantity_tonnes is not None and c.deadline_days is not None else
             f"Hello {p.name}. Please share your price, minimum lot and earliest date.",
