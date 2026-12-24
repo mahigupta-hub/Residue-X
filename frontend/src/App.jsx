@@ -1,4 +1,3 @@
-
 import Profile from "./screens/Profile";
 import { useState } from "react";
 import { useTheme } from "./context/ThemeContext";
@@ -114,10 +113,7 @@ function Main() {
           try {
             await api.verifyOtp(farmer.mobile, otp);
 
-            const result = await api.createFarmer(
-              farmer.name,
-              farmer.mobile
-            );
+            const result = await api.createFarmer(farmer.name, farmer.mobile);
 
             setFarmer(result.farmer);
             setScreen("dashboard");
@@ -141,10 +137,7 @@ function Main() {
         farmer={farmer}
         onBack={() => setScreen("dashboard")}
         onSave={async (updatedName) => {
-          const result = await api.createFarmer(
-            updatedName,
-            farmer.mobile
-          );
+          const result = await api.createFarmer(updatedName, farmer.mobile);
 
           setFarmer(result.farmer);
         }}
@@ -164,9 +157,7 @@ function Main() {
             ← Back
           </button>
 
-          <h1 className="text-xl font-extrabold">
-            🌾 ResidueX Explore
-          </h1>
+          <h1 className="text-xl font-extrabold">🌾 ResidueX Explore</h1>
         </header>
 
         <Explore />
@@ -176,7 +167,7 @@ function Main() {
 
   if (screen === "dashboard") {
     return (
-      <div className="relative min-h-screen w-full max-w-none bg-ground text-ink transition-colors duration-300">
+      <div className="relative mx-auto min-h-screen w-full max-w-md bg-ground text-ink transition-colors duration-300">
         {/* TOP NAVIGATION */}
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--rx-border)] bg-[var(--rx-surface)] px-5 py-4 text-[var(--rx-text)]">
           <div className="flex items-center gap-2">
@@ -207,26 +198,34 @@ function Main() {
         </header>
 
         {/* DASHBOARD CONTENT */}
-        <main className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 sm:py-12 lg:px-12">
-          <h2 className="text-3xl font-extrabold">{t("welcome")}</h2>
+        <main className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-8 sm:py-10 lg:px-12">
+          <section className="mb-6">
+            <h2 className="text-2xl font-extrabold leading-tight sm:text-3xl">
+              {t("welcome")}
+            </h2>
 
-          <p className="mt-3 text-[var(--rx-muted)]">
-            {t("welcomeText")}
-          </p>
-
-          <div className="mt-8 rounded-2xl border border-[var(--rx-border)] bg-[var(--rx-surface)] p-6 text-[var(--rx-text)] shadow-sm transition-colors duration-300">
-            <h3 className="text-xl font-bold">{t("readyToManage")}</h3>
-
-            <p className="mt-2 text-[var(--rx-muted)]">
-              {t("tellUsAboutYourStraw")}
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--rx-muted)] sm:text-base">
+              {t("welcomeText")}
             </p>
+          </section>
 
-            <button
-              onClick={() => setScreen("intake")}
-              className="mt-5 w-full rounded-xl bg-[var(--rx-orange)] px-5 py-4 text-lg font-bold text-[#17261d] transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rx-orange)]"
-            >
-              {t("addCrop")}
-            </button>
+          <div className="rounded-2xl border border-[var(--rx-border)] bg-[var(--rx-surface)] p-4 shadow-sm transition-colors duration-300 sm:p-7">
+            <div className="flex flex-col gap-3">
+              <h3 className="text-lg font-bold leading-snug sm:text-xl">
+                {t("readyToManage")}
+              </h3>
+
+              <p className="text-sm leading-relaxed text-[var(--rx-muted)] sm:text-base">
+                {t("tellUsAboutYourStraw")}
+              </p>
+
+              <button
+                onClick={() => setScreen("intake")}
+                className="mt-2 min-h-12 w-full rounded-xl bg-[var(--rx-orange)] px-4 py-3 text-base font-bold text-[#17261d] transition hover:brightness-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rx-orange)] sm:mt-3 sm:py-4 sm:text-lg"
+              >
+                {t("addCrop")}
+              </button>
+            </div>
           </div>
         </main>
 
@@ -241,9 +240,7 @@ function Main() {
 
             <aside className="relative ml-auto flex h-full w-[82%] max-w-sm flex-col overflow-y-auto border-l border-[var(--rx-border)] bg-[var(--rx-surface)] p-5 text-[var(--rx-text)] shadow-2xl">
               <div className="flex items-center justify-between border-b border-[var(--rx-border)] pb-4">
-                <h2 className="text-xl font-extrabold">
-                  ResidueX Menu
-                </h2>
+                <h2 className="text-xl font-extrabold">ResidueX Menu</h2>
 
                 <button
                   onClick={() => setMenuOpen(false)}
@@ -381,11 +378,7 @@ function Main() {
       }}
     >
       {screen === "intake" && (
-        <Intake
-          onSubmit={handleSubmit}
-          loading={loading}
-          error={error}
-        />
+        <Intake onSubmit={handleSubmit} loading={loading} error={error} />
       )}
 
       {screen === "readback" && caseData && (
