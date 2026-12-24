@@ -1,10 +1,10 @@
+
 import Profile from "./screens/Profile";
 import { useState } from "react";
 import { useTheme } from "./context/ThemeContext";
 import { api } from "./api/client";
 import { LangProvider, useLang } from "./i18n";
 import { Shell } from "./components/ui";
-// import Language from "./screens/Language";
 import Intake from "./screens/Intake";
 import Signup from "./screens/Signup";
 import OTP from "./screens/OTP.jsx";
@@ -12,8 +12,16 @@ import Readback from "./screens/Readback";
 import Options from "./screens/Options";
 import Providers from "./screens/Providers";
 import Approval from "./screens/Approval";
+import Explore from "./screens/explore";
 
-const STEP = { intake: 0, readback: 1, options: 2, providers: 3, approval: 4 };
+const STEP = {
+  intake: 0,
+  readback: 1,
+  options: 2,
+  providers: 3,
+  approval: 4,
+};
+
 const BACK = {
   intake: "dashboard",
   readback: "intake",
@@ -25,6 +33,7 @@ const BACK = {
 function Main() {
   const { lang, setLang, t } = useLang();
   const { theme, setTheme, toggleTheme } = useTheme();
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [screen, setScreen] = useState("signup");
   const [caseData, setCaseData] = useState(null);
@@ -37,28 +46,37 @@ function Main() {
   async function handleSubmit(form) {
     setLoading(true);
     setError("");
+
     try {
-      const created = await api.createCase({ language: lang, fields: form });
+      const created = await api.createCase({
+        language: lang,
+        fields: form,
+      });
+
       setCaseData(created);
       setOptions(null);
       setScreen("readback");
     } catch (e) {
       setError(e.message);
     }
+
     setLoading(false);
   }
 
   async function handleConfirm() {
     setLoading(true);
     setError("");
+
     try {
       const confirmed = await api.confirmCase(caseData.id);
+
       setCaseData(confirmed);
       setOptions(await api.getOptions(caseData.id));
       setScreen("options");
     } catch (e) {
       setError(e.message);
     }
+
     setLoading(false);
   }
 
@@ -96,7 +114,10 @@ function Main() {
           try {
             await api.verifyOtp(farmer.mobile, otp);
 
-            const result = await api.createFarmer(farmer.name, farmer.mobile);
+            const result = await api.createFarmer(
+              farmer.name,
+              farmer.mobile
+            );
 
             setFarmer(result.farmer);
             setScreen("dashboard");
@@ -113,13 +134,17 @@ function Main() {
     );
   }
 
+  // Profile screen from Priyanshi's branch
   if (screen === "profile") {
     return (
       <Profile
         farmer={farmer}
         onBack={() => setScreen("dashboard")}
         onSave={async (updatedName) => {
-          const result = await api.createFarmer(updatedName, farmer.mobile);
+          const result = await api.createFarmer(
+            updatedName,
+            farmer.mobile
+          );
 
           setFarmer(result.farmer);
         }}
@@ -127,19 +152,38 @@ function Main() {
     );
   }
 
+  // Explore screen from your branch
+  if (screen === "explore") {
+    return (
+      <div className="min-h-screen bg-[#FAFAF8] text-[#202020]">
+        <header className="flex items-center gap-4 border-b border-gray-200 bg-white px-5 py-4">
+          <button
+            onClick={() => setScreen("dashboard")}
+            className="rounded-lg px-3 py-2 font-semibold hover:bg-gray-100"
+          >
+            ← Back
+          </button>
+
+          <h1 className="text-xl font-extrabold">
+            🌾 ResidueX Explore
+          </h1>
+        </header>
+
+        <Explore />
+      </div>
+    );
+  }
+
   if (screen === "dashboard") {
     return (
       <div className="relative min-h-screen w-full max-w-none bg-ground text-ink transition-colors duration-300">
         {/* TOP NAVIGATION */}
-
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--rx-border)] bg-[var(--rx-surface)] px-5 py-4 text-[var(--rx-text)]">
-          {/* LOGO — LEFT */}
           <div className="flex items-center gap-2">
             <span className="text-2xl">🌾</span>
             <h1 className="text-2xl font-extrabold">ResidueX</h1>
           </div>
 
-          {/* LANGUAGE + HAMBURGER — RIGHT */}
           <div className="flex items-center gap-3">
             <select
               value={lang}
@@ -166,9 +210,11 @@ function Main() {
         <main className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 sm:py-12 lg:px-12">
           <h2 className="text-3xl font-extrabold">{t("welcome")}</h2>
 
-          <p className="mt-3 text-[var(--rx-muted)]">{t("welcomeText")}</p>
+          <p className="mt-3 text-[var(--rx-muted)]">
+            {t("welcomeText")}
+          </p>
 
-          <div className="mt-8 rounded-2xl border border-[var(--rx-border)] bg-[var(--rx-orange-tint)] p-5 text-[var(--rx-text)]">
+          <div className="mt-8 rounded-2xl border border-[var(--rx-border)] bg-[var(--rx-surface)] p-6 text-[var(--rx-text)] shadow-sm transition-colors duration-300">
             <h3 className="text-xl font-bold">{t("readyToManage")}</h3>
 
             <p className="mt-2 text-[var(--rx-muted)]">
@@ -177,7 +223,7 @@ function Main() {
 
             <button
               onClick={() => setScreen("intake")}
-              className="mt-5 w-full rounded-xl bg-[var(--rx-orange)] px-5 py-4 text-lg font-bold text-[#17261d] transition-opacity hover:opacity-90"
+              className="mt-5 w-full rounded-xl bg-[var(--rx-orange)] px-5 py-4 text-lg font-bold text-[#17261d] transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rx-orange)]"
             >
               {t("addCrop")}
             </button>
@@ -195,7 +241,9 @@ function Main() {
 
             <aside className="relative ml-auto flex h-full w-[82%] max-w-sm flex-col overflow-y-auto border-l border-[var(--rx-border)] bg-[var(--rx-surface)] p-5 text-[var(--rx-text)] shadow-2xl">
               <div className="flex items-center justify-between border-b border-[var(--rx-border)] pb-4">
-                <h2 className="text-xl font-extrabold">ResidueX Menu</h2>
+                <h2 className="text-xl font-extrabold">
+                  ResidueX Menu
+                </h2>
 
                 <button
                   onClick={() => setMenuOpen(false)}
@@ -229,15 +277,22 @@ function Main() {
                 >
                   👤 My Profile
                 </button>
+
                 <div className="rounded-xl px-4 py-3 text-[var(--rx-muted)]">
                   🔍 Past Searches
                   <span className="ml-2 text-xs">(Coming next)</span>
                 </div>
 
-                <div className="rounded-xl px-4 py-3 text-[var(--rx-muted)]">
+                {/* Explore navigation from your branch */}
+                <button
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setScreen("explore");
+                  }}
+                  className="rounded-xl px-4 py-3 text-left font-semibold text-[var(--rx-text)] transition hover:bg-[var(--rx-green-tint)]"
+                >
                   🧭 Explore
-                  <span className="ml-2 text-xs">(Coming next)</span>
-                </div>
+                </button>
 
                 <div className="rounded-xl px-4 py-3 text-[var(--rx-muted)]">
                   🌱 My Crop Records
@@ -315,6 +370,7 @@ function Main() {
       </div>
     );
   }
+
   return (
     <Shell
       step={STEP[screen]}
@@ -325,8 +381,13 @@ function Main() {
       }}
     >
       {screen === "intake" && (
-        <Intake onSubmit={handleSubmit} loading={loading} error={error} />
+        <Intake
+          onSubmit={handleSubmit}
+          loading={loading}
+          error={error}
+        />
       )}
+
       {screen === "readback" && caseData && (
         <Readback
           caseData={caseData}
@@ -336,6 +397,7 @@ function Main() {
           error={error}
         />
       )}
+
       {screen === "options" && options && caseData && (
         <Options
           data={options}
@@ -344,6 +406,7 @@ function Main() {
           onProviders={() => setScreen("providers")}
         />
       )}
+
       {screen === "providers" && (
         <Providers
           onPick={(id) => {
@@ -352,6 +415,7 @@ function Main() {
           }}
         />
       )}
+
       {screen === "approval" && caseData && providerId && (
         <Approval
           caseId={caseData.id}
@@ -363,6 +427,7 @@ function Main() {
     </Shell>
   );
 }
+
 export default function App() {
   return (
     <LangProvider>

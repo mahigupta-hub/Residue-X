@@ -215,9 +215,12 @@ def load_quotes(db: Session) -> list:
 @app.get("/cases/{case_id}/options")
 def options(case_id: int, db: Session = Depends(get_db)):
     c = get_case(db, case_id)
-    case = CaseIn(quantity_tonnes=c.quantity_tonnes, village=c.village, deadline_days=c.deadline_days,
-                  machinery=c.machinery or [], residue_condition=c.residue_condition,
-                  pool_farms=c.pool_farms or [])
+    case = CaseIn(crop=c.crop or "paddy",
+              quantity_tonnes=c.quantity_tonnes, village=c.village,
+              deadline_days=c.deadline_days,
+              machinery=c.machinery or [],
+              residue_condition=c.residue_condition,
+              pool_farms=c.pool_farms or [])
     return {"case_id": c.id, "confirmed": c.confirmed, "readback": readback(case_fields(c)),
             "options": evaluate_all(case, load_quotes(db), load_params()), "disclaimer": DISCLAIMER}
 
@@ -257,7 +260,7 @@ def enquiry_draft(case_id: int, body: schemas.EnquiryDraftBody, db: Session = De
         drafts.append({
             "provider_id": p.id, "provider_name": p.name, "source_tag": p.source_tag,
             "draft": (f"Hello {p.name}. A farmer in {c.village} has about {c.quantity_tonnes:g} tonnes of "
-                      f"paddy straw and needs it handled within {c.deadline_days} days. "
+                      f"{(c.crop or 'paddy').replace('_', ' ')} residue and needs it handled within {c.deadline_days} days. "
                       f"Please share your price, minimum lot and earliest pickup date.")
             if c.quantity_tonnes is not None and c.deadline_days is not None else
             f"Hello {p.name}. Please share your price, minimum lot and earliest date.",

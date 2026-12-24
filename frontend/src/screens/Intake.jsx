@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { ActionBar, Alert, PrimaryButton, Toggle } from "../components/ui";
 import { useLang } from "../i18n";
+import { useTheme } from "../context/ThemeContext";
+import VoiceInput from "../components/VoiceInput";
 
 const VILLAGES = ["Sangrur", "Sunam", "Dhuri", "Bhawanigarh"];
 
@@ -36,16 +38,21 @@ const PERSONAS = {
 };
 
 function NumberField({ label, unit, value, onChange }) {
+  const { theme } = useTheme();
+
   const set = (n) => onChange(Math.max(1, n));
 
   const btn =
-    "h-14 w-14 shrink-0 text-3xl font-bold text-field transition active:scale-90 active:bg-field-tint";
+    "h-14 w-14 shrink-0 text-3xl font-bold transition active:scale-90 " +
+    (theme === "light"
+      ? "text-[#D96824] active:bg-[#F8E9DC]"
+      : "text-[#348B55] active:bg-[#294A36]");
 
   return (
     <div>
       <p className="mb-1.5 font-semibold text-ink">{label}</p>
 
-      <div className="flex items-center rounded-2xl border-2 border-line bg-white text-[#17261d] transition-colors focus-within:border-field">
+      <div className="flex items-center rounded-2xl border-2 border-line bg-[var(--rx-surface)] text-ink transition-colors focus-within:border-[var(--rx-green)]">
         <button
           type="button"
           aria-label={"- " + label}
@@ -60,9 +67,9 @@ function NumberField({ label, unit, value, onChange }) {
             inputMode="numeric"
             value={value}
             onChange={(e) => onChange(e.target.value.replace(/\D/g, ""))}
-            className="w-20 bg-transparent text-center text-3xl font-extrabold text-[#17261d] outline-none"
+            className="w-20 bg-transparent text-center text-3xl font-extrabold text-ink outline-none"
           />
-          <span className="text-[#536357]">{unit}</span>
+          <span className="text-muted">{unit}</span>
         </div>
 
         <button
@@ -79,7 +86,8 @@ function NumberField({ label, unit, value, onChange }) {
 }
 
 export default function Intake({ onSubmit, loading, error }) {
-  const { t, tOr } = useLang();
+  const { lang, t, tOr } = useLang();
+  const { theme } = useTheme();
 
   const [active, setActive] = useState(null);
   const [quantity, setQuantity] = useState(5);
@@ -89,8 +97,96 @@ export default function Intake({ onSubmit, loading, error }) {
   const [tractor, setTractor] = useState(false);
   const [pool, setPool] = useState([]);
 
+  function handleVoiceApply(text) {
+    const spoken = text.toLowerCase();
+
+    const quantityWords = [
+      { words: ["एक", "ਇੱਕ", "ਇਕ"], value: 1 },
+      { words: ["दो", "ਦੋ"], value: 2 },
+      { words: ["तीन", "ਤਿੰਨ"], value: 3 },
+      { words: ["चार", "ਚਾਰ"], value: 4 },
+      { words: ["पांच", "पाँच", "ਪੰਜ"], value: 5 },
+      { words: ["छह", "छः", "ਛੇ"], value: 6 },
+      { words: ["सात", "ਸੱਤ"], value: 7 },
+      { words: ["आठ", "ਅੱਠ"], value: 8 },
+      { words: ["नौ", "नौਂ", "ਨੌਂ"], value: 9 },
+      { words: ["दस", "ਦਸ"], value: 10 },
+    ];
+
+    const hasTonnes = /tonnes?|tons?|टन|ਟਨ/i.test(spoken);
+
+    const digitMatch = spoken.match(
+      /(\d+(?:\.\d+)?)\s*(?:tonnes?|tons?|टन|ਟਨ)/i
+    );
+
+    const wordMatch = quantityWords.find(({ words }) =>
+      words.some((word) => spoken.includes(word))
+    );
+
+    if (digitMatch) {
+      setQuantity(Number(digitMatch[1]));
+      setActive(null);
+    } else if (hasTonnes && wordMatch) {
+      setQuantity(wordMatch.value);
+      setActive(null);
+    }
+
+    const VILLAGE_ALIASES = {
+      Sangrur: ["sangrur", "संगरूर", "ਸੰਗਰੂਰ"],
+      Sunam: ["sunam", "सुनाम", "ਸੁਨਾਮ"],
+      Dhuri: ["dhuri", "धूरी", "ਧੂਰੀ"],
+      Bhawanigarh: ["bhawanigarh", "भवानीगढ़", "ਭਵਾਨੀਗੜ੍ਹ"],
+    };
+
+    const normalizedSpoken = spoken.normalize("NFC").toLocaleLowerCase();
+
+    const villageMatch = Object.entries(VILLAGE_ALIASES).find(
+      ([, aliases]) =>
+        aliases.some((alias) =>
+          normalizedSpoken.includes(
+            alias.normalize("NFC").toLocaleLowerCase()
+          )
+        )
+    );
+
+    if (villageMatch) {
+      setVillage(villageMatch[0]);
+      setActive(null);
+    }
+
+    const daysMatch = spoken.match(/(\d+)\s*(?:days?|दिन|ਦਿਨ)/i);
+
+    if (daysMatch) {
+      setDays(Number(daysMatch[1]));
+      setActive(null);
+    }
+
+    const machineryText = spoken.normalize("NFC").toLocaleLowerCase();
+
+    const mentionsBaler =
+      /\bbaler\b/i.test(spoken) ||
+      machineryText.includes("बेलर") ||
+      machineryText.includes("ਬੈਲਰ");
+
+    const mentionsTractor =
+      /\btractor\b/i.test(spoken) ||
+      machineryText.includes("ट्रैक्टर") ||
+      machineryText.includes("ਟਰੈਕਟਰ");
+
+    if (mentionsBaler) {
+      setBaler(true);
+      setActive(null);
+    }
+
+    if (mentionsTractor) {
+      setTractor(true);
+      setActive(null);
+    }
+  }
+
   function loadPersona(key) {
     const p = PERSONAS[key];
+
     setActive(key);
     setQuantity(p.quantity);
     setVillage(p.village);
@@ -118,14 +214,26 @@ export default function Intake({ onSubmit, loading, error }) {
     });
   }
 
+  const selectedVillage =
+    theme === "light"
+      ? "border-[#E9782F] bg-[#F8E9DC] text-[#713A19]"
+      : "border-[#348B55] bg-[#294A36] text-[#E8F5EB]";
+
+  const warmButton =
+    theme === "light"
+      ? "bg-[#E9782F] text-white hover:bg-[#D96824]"
+      : "bg-[#348B55] text-white hover:bg-[#287547]";
+
   return (
     <>
       <div className="space-y-5 pb-6">
-        <h1 className="text-2xl font-extrabold text-ink">{t("inTitle")}</h1>
+        <h1 className="text-2xl font-extrabold text-ink">
+          {t("inTitle")}
+        </h1>
 
         {/* Demo farmer selection */}
-        <section className="rounded-2xl border border-dashed border-[#3b4a8c] bg-white p-3 text-[#17261d]">
-          <p className="text-sm font-semibold text-[#3b4a8c]">
+        <section className="rounded-2xl border border-dashed border-sim bg-[var(--rx-surface)] p-3 text-ink">
+          <p className="text-sm font-semibold text-sim">
             {t("demoTitle")}
           </p>
 
@@ -138,8 +246,8 @@ export default function Intake({ onSubmit, loading, error }) {
                 className={
                   "rounded-xl border py-2 transition-all duration-200 active:scale-95 " +
                   (active === key
-                    ? "border-[#3b4a8c] bg-[#3b4a8c] text-white shadow-md"
-                    : "border-[#536357] bg-white text-[#3b4a8c]")
+                    ? "border-sim bg-sim text-white shadow-md"
+                    : "border-line bg-ground text-sim")
                 }
               >
                 <span className="block text-lg font-extrabold">{key}</span>
@@ -150,33 +258,12 @@ export default function Intake({ onSubmit, loading, error }) {
             ))}
           </div>
 
-          <p className="mt-2 text-sm text-[#536357]">
+          <p className="mt-2 text-sm text-muted">
             {active ? t("p" + active + "_note") : t("demoHint")}
           </p>
         </section>
 
-        {/* Voice input placeholder */}
-        <button
-          type="button"
-          disabled
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line bg-white px-4 py-3.5 text-lg font-semibold text-[#536357] disabled:opacity-100"
-        >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="9" y="3" width="6" height="12" rx="3" />
-            <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-          </svg>
-          {t("speak")}
-        </button>
+        <VoiceInput lang={lang} onApply={handleVoiceApply} />
 
         <NumberField
           label={t("qtyLabel")}
@@ -201,8 +288,8 @@ export default function Intake({ onSubmit, loading, error }) {
                 className={
                   "rounded-2xl border-2 px-3 py-3 text-lg font-semibold transition-all duration-200 active:scale-95 " +
                   (village === v
-                    ? "border-field bg-field-tint text-ink"
-                    : "border-line bg-white text-[#17261d]")
+                    ? selectedVillage
+                    : "border-line bg-[var(--rx-surface)] text-ink")
                 }
               >
                 {village === v && <span aria-hidden="true">✓ </span>}
@@ -253,7 +340,13 @@ export default function Intake({ onSubmit, loading, error }) {
       </div>
 
       <ActionBar>
-        <PrimaryButton onClick={submit} disabled={loading} loading={loading}>
+        <PrimaryButton
+          warm
+          className={warmButton}
+          onClick={submit}
+          disabled={loading}
+          loading={loading}
+        >
           {loading ? t("wait") : t("continue")}
         </PrimaryButton>
       </ActionBar>

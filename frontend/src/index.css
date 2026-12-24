@@ -1,3 +1,4 @@
+
 @import url("https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap");
 @import "tailwindcss";
 
@@ -7,26 +8,35 @@
   --rx-text: #17261d;
   --rx-muted: #647166;
   --rx-border: #dce4d9;
-  --rx-green: #1d5a3a;
-  --rx-green-dark: #0f3322;
-  --rx-green-tint: #e3eee6;
-  --rx-orange: #e87824;
-  --rx-orange-tint: #fff0e3;
+
+  /* Light mode: keep your chosen oranges */
+  --rx-green: #f46214;
+  --rx-green-dark: #71391f;
+  --rx-green-tint: #f5e5da;
+
+  --rx-orange: #e56a27;
+  --rx-orange-tint: #f8e8dc;
+
   --rx-cost: #a8341c;
   --rx-sim: #3b4a8c;
 }
 
 [data-theme="dark"] {
-  --rx-bg: #10251b;
-  --rx-surface: #193629;
-  --rx-text: #f2f7f1;
-  --rx-muted: #b6c8ba;
-  --rx-border: #355442;
-  --rx-green: #8ac49b;
-  --rx-green-dark: #10251b;
-  --rx-green-tint: #244b35;
-  --rx-orange: #ffad62;
-  --rx-orange-tint: #493322;
+  /* Deep forest-green background */
+  --rx-bg: #101f19;
+  --rx-surface: #1b3328;
+  --rx-text: #edf5ed;
+  --rx-muted: #1e9b39;
+  --rx-border: #1e6d47;
+
+  /* Sage-green accents */
+  --rx-green: #35a458;
+  --rx-green-dark: #14291e;
+  --rx-green-tint: #294a36;
+
+  --rx-orange: #d99a68;
+  --rx-orange-tint: #493b2b;
+
   --rx-cost: #ff9b82;
   --rx-sim: #b7baff;
 }
@@ -77,6 +87,7 @@ body {
     transform: none;
   }
 }
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -87,6 +98,7 @@ body {
     transform: none;
   }
 }
+
 @keyframes draw {
   to {
     stroke-dashoffset: 0;
@@ -96,10 +108,12 @@ body {
 @utility screen-in {
   animation: screen-in 0.35s ease-out both;
 }
+
 @utility rise {
   animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: calc(var(--i, 0) * 90ms);
 }
+
 @utility draw-check {
   stroke-dasharray: 40;
   stroke-dashoffset: 40;
@@ -113,6 +127,7 @@ body {
   border: 1px solid var(--rx-border);
   box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.18);
 }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
